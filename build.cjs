@@ -50,7 +50,8 @@ for (const file of files) {
 for (const page of ['index.html', 'work.html', 'enquire.html']) {
   const filename = path.join(out, page);
   let html = fs.readFileSync(filename, 'utf8');
-  const canonical = `<link rel="canonical" href="${siteUrl}${page === 'index.html' ? '' : page}">`;
+  const cleanPath = page === 'index.html' ? '' : page.replace(/\.html$/, '');
+  const canonical = `<link rel="canonical" href="${siteUrl}${cleanPath}">`;
   html = html.replace('<meta name="robots" content="noindex">', canonical);
   if (page === 'index.html') {
     html = html.replace(/<script>if\(location\.hash\.startsWith\('#figmacapture='\)\)[\s\S]*?<\/script>/, '');
@@ -81,7 +82,7 @@ markConcepts(path.join(out, 'projects'));
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`);
 fs.writeFileSync(path.join(out, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  ['', 'work.html', 'enquire.html'].map(page => `  <url><loc>${siteUrl}${page}</loc></url>`).join('\n') +
+  ['', 'work', 'enquire'].map(page => `  <url><loc>${siteUrl}${page}</loc></url>`).join('\n') +
   `\n</urlset>\n`);
 
 // Join each page's root-level CSS and body scripts into one file, so a page needs fewer requests.
