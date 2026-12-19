@@ -1,0 +1,15 @@
+{
+  "name": "Tedits Studio",
+  "short_name": "Tedits",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFE3",
+  "theme_color": "#FFFFE3",
+  "icons": [
+    {
+      "src": "assets/studio-favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

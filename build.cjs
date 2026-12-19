@@ -24,7 +24,9 @@ const rootFiles = [
   'vendor/h5-device-mockups/device-mockups/iPhone17Pro/portrait_silver.svg',
   'vendor/h5-device-mockups/device-mockups/iPhone17Pro/portrait_mask.svg',
   '_headers',
-  'google6fdac5b7d3821aa4.html'
+  'google6fdac5b7d3821aa4.html',
+  '404.html',
+  'site.webmanifest'
 ];
 const files = [...rootFiles];
 const allowed = /\.(html|css|js|svg|png|jpe?g|webp|woff2?|ttf|otf|mp3|mp4|webm|ico)$|(?:OFL|LICENSE)\.txt$/i;
