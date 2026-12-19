@@ -11,7 +11,8 @@
   <script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('tedits-cloud-opener'))return;sessionStorage.setItem('tedits-cloud-opener','1');document.documentElement.classList.add('hero-open');setTimeout(function(){if(!window.__heroOpenerActive)document.documentElement.classList.remove('hero-open');},2600);}catch(e){}})();</script>
   <link rel="icon" href="assets/studio-favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/tanker-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?v=2">
+  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css?v=3">
   <link rel="stylesheet" href="studio-motion.css">
   <link rel="stylesheet" href="studio-hero.css">
   <link rel="stylesheet" href="studio-theme.css">
@@ -19,10 +20,10 @@
   <link rel="stylesheet" href="studio-rounded.css?v=24">
   <link rel="stylesheet" href="studio-story.css?v=10">
   <link rel="stylesheet" href="studio-ui.css?v=8">
-  <link rel="stylesheet" href="studio-home.css?v=38">
+  <link rel="stylesheet" href="studio-home.css?v=39">
   <link rel="stylesheet" href="studio-send-button.css?v=4">
   <link rel="stylesheet" href="vendor/h5-device-mockups/dist/device-mockups-lite.css?v=1">
-  <link rel="stylesheet" href="staggered-grid-reveal.css?v=12">
+  <link rel="stylesheet" href="staggered-grid-reveal.css?v=13">
   <link rel="stylesheet" href="studio-carousel.css?v=9">
   <link rel="stylesheet" href="studio-cursor.css?v=2">
   <link rel="stylesheet" href="smooth-scroll.css">
@@ -50,12 +51,11 @@
           <div class="cloud-sky" data-cloud-layer="sky"><img data-src="assets/clouds/sky.webp" alt="" width="1672" height="940"></div>
           <div class="cloud-plane cloud-far" data-cloud-layer="far"><img data-src="assets/clouds/cloud-bank.webp" alt="" decoding="async"></div>
           <div class="cloud-plane cloud-middle" data-cloud-layer="middle"><img data-src="assets/clouds/cloud-bank.webp" alt="" decoding="async"></div>
-          <div class="cloud-hands"><img src="assets/clouds/hero-hands.png?v=1" alt="" width="1280" height="720" fetchpriority="high" decoding="async" aria-hidden="true"></div>
+          <div class="cloud-hands"><img src="assets/clouds/hero-hands.webp?v=1" alt="" width="1280" height="720" fetchpriority="high" decoding="async" aria-hidden="true"></div>
           <div class="cloud-plane cloud-front" data-cloud-layer="front"><img data-src="assets/clouds/cloud-bank.webp" alt="" decoding="async"></div>
           </div>
           <div class="cloud-veil"></div>
         </div>
-        <div class="cloud-warmth" aria-hidden="true"></div>
         <!-- taste-skill-ignore: the hero layout is approved by the December redesign brief. -->
         <div class="cloud-intro">
         <div class="cloud-copy hero-copy">
@@ -99,19 +99,19 @@
             <div class="ef-ic__cards">
               <figure class="ef-ic__card">
                 <div class="ef-ic__art">
-                  <video class="ef-ic__video" src="assets/website-story/get-found.mp4" poster="assets/website-story/get-found.png" width="1080" height="1080" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <video class="ef-ic__video" src="assets/website-story/get-found.mp4" poster="assets/website-story/get-found.png" width="1080" height="1080" muted loop playsinline preload="none" aria-hidden="true"></video>
                   <span class="ef-ic__shade" aria-hidden="true"></span>
                 </div>
               </figure>
               <figure class="ef-ic__card">
                 <div class="ef-ic__art">
-                  <video class="ef-ic__video" src="assets/website-story/answers.mp4" poster="assets/website-story/answers.png" width="1080" height="1080" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <video class="ef-ic__video" src="assets/website-story/answers.mp4" poster="assets/website-story/answers.png" width="1080" height="1080" muted loop playsinline preload="none" aria-hidden="true"></video>
                   <span class="ef-ic__shade" aria-hidden="true"></span>
                 </div>
               </figure>
               <figure class="ef-ic__card">
                 <div class="ef-ic__art">
-                  <video class="ef-ic__video" src="assets/website-story/build-trust.mp4" poster="assets/website-story/build-trust.png" width="1080" height="1080" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                  <video class="ef-ic__video" src="assets/website-story/build-trust.mp4" poster="assets/website-story/build-trust.png" width="1080" height="1080" muted loop playsinline preload="none" aria-hidden="true"></video>
                   <span class="ef-ic__shade" aria-hidden="true"></span>
                 </div>
               </figure>
@@ -149,7 +149,7 @@
   </main>
   <footer class="wrap site-footer"><a class="studio-logo" href="#top" aria-label="Tedits Studio back to top"><img src="assets/tedits-studio-on-ivory.svg" alt="Tedits" width="144" height="28"><span>STUDIO</span></a><p>© 2026 Tedits Studio · Zambia / Worldwide</p><a href="https://teddybear-cpp.github.io/Tedits/">Video &amp; motion <span aria-hidden="true">↗</span></a></footer>
 <script src="studio-ui.js?v=7"></script>
-<script src="studio-home.js?v=14"></script>
+<script src="studio-home.js?v=15"></script>
 <script src="staggered-grid-reveal.js?v=7"></script>
 <script src="studio-carousel.js?v=4"></script>
 <script src="studio-clouds.js?v=9"></script>

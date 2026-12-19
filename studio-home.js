@@ -79,7 +79,11 @@
     }
   }
   function refit() { fitTitle(); tuneGoo(); }
-  addEventListener('resize', refit);
+  let refitFrame = 0;
+  addEventListener('resize', () => {
+    if (refitFrame) return;
+    refitFrame = requestAnimationFrame(() => { refitFrame = 0; refit(); });
+  });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
   refit();
 

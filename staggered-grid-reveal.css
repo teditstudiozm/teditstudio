@@ -69,7 +69,7 @@
 /* Hero intro: the heading and replay button stay hidden before the script sets the start state.
    Title words sit in masks, so they rise into place above the grid. */
 html.work-intro .work-hero-head, html.work-intro .ef-sgr__bar { visibility: hidden; }
-.work-hero-title .word-clip { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+.work-hero-title .word-clip { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; color: inherit; }
 .work-hero-title .word { display: inline-block; will-change: transform; }
 @media (max-width: 760px) {
   .story-home .work-hero { padding-block: 8px 72px; }

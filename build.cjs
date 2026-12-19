@@ -83,5 +83,61 @@ fs.writeFileSync(path.join(out, 'sitemap.xml'),
   ['', 'work.html', 'enquire.html'].map(page => `  <url><loc>${siteUrl}${page}</loc></url>`).join('\n') +
   `\n</urlset>\n`);
 
+// Join each page's root-level CSS and body scripts into one file, so a page needs fewer requests.
+function bundlePages() {
+  const crypto = require('node:crypto');
+  const shortHash = text => crypto.createHash('sha1').update(text).digest('hex').slice(0, 9);
+  for (const page of ['index.html', 'work.html', 'enquire.html', 'why-teditstudio.html']) {
+    const filename = path.join(out, page);
+    let html = fs.readFileSync(filename, 'utf8');
+    const base = page.replace(/\.html$/, '');
+    // Stylesheets: root-level files only; vendor CSS keeps its own relative paths.
+    const cssNames = [];
+    html = html.replace(/^[ \t]*<link rel="stylesheet" href="([^"/\\]+\.css)(?:\?v=\d+)?">[ \t]*\r?\n/gm, (tag, href) => {
+      if (!fs.existsSync(path.join(out, href))) return tag;
+      cssNames.push(href);
+      return `\u0000CSS${cssNames.length - 1}\u0000\n`;
+    });
+    if (cssNames.length > 1) {
+      const text = cssNames.map(name => fs.readFileSync(path.join(out, name), 'utf8')).join('\n');
+      const bundle = `bundle-${base}-${shortHash(text)}.css`;
+      fs.writeFileSync(path.join(out, bundle), text);
+      let first = true;
+      html = html.replace(/\u0000CSS(\d+)\u0000\n/g, (m, n) => {
+        if (!first) return '';
+        first = false;
+        return `  <link rel="stylesheet" href="${bundle}">\n`;
+      });
+    } else {
+      html = html.replace(/\u0000CSS(\d+)\u0000\n/g, '');
+    }
+    // Scripts: plain root-level scripts in the body; deferred and inline scripts stay as they are.
+    const headEnd = html.search(/<\/head>/i);
+    let head = html.slice(0, headEnd + 7);
+    let body = html.slice(headEnd + 7);
+    const jsNames = [];
+    body = body.replace(/^[ \t]*<script src="([^"/\\]+\.js)(?:\?v=\d+)?"><\/script>[ \t]*\r?\n/gm, (tag, href) => {
+      if (!fs.existsSync(path.join(out, href))) return tag;
+      jsNames.push(href);
+      return `\u0000JS${jsNames.length - 1}\u0000\n`;
+    });
+    if (jsNames.length > 1) {
+      const text = jsNames.map(name => ';\n' + fs.readFileSync(path.join(out, name), 'utf8')).join('\n');
+      const bundle = `bundle-${base}-${shortHash(text)}.js`;
+      fs.writeFileSync(path.join(out, bundle), text);
+      let first = true;
+      body = body.replace(/\u0000JS(\d+)\u0000\n/g, () => {
+        if (!first) return '';
+        first = false;
+        return `<script src="${bundle}"></script>\n`;
+      });
+    } else {
+      body = body.replace(/\u0000JS(\d+)\u0000\n/g, '');
+    }
+    fs.writeFileSync(filename, head + body);
+  }
+}
+bundlePages();
+
 require('./validate-output.cjs').validateOutput(out);
 console.log(`Packaged ${files.length} files into _site. All local HTML/CSS references resolve.`);
