@@ -1,0 +1,184 @@
+/* Staggered grid reveal, adapted from the Enrichr Library element (https://enrichr.dev) for the Tedits Studio palette.
+   Tiles hold studio projects. Tapping a tile opens the preview panel that slides up from the bottom. */
+.ef-sgr {
+  --ef-sgr-cols: 4;
+  --sgr-ink: var(--theme-ink, #4a4a4a);
+  --sgr-surface: var(--theme-surface, #ffffe3);
+  --sgr-accent: var(--theme-ink, #4a4a4a);
+  --sgr-accent-ink: var(--theme-surface, #ffffe3);
+  --sgr-panel: color-mix(in srgb, var(--slate, #6d8196) 16%, var(--theme-surface, #ffffe3));
+  width: 100%;
+  color: var(--sgr-ink);
+  font-family: var(--body, "DM Sans", Arial, sans-serif);
+}
+.ef-sgr__bar { display: flex; justify-content: flex-end; margin: 0 0 14px; }
+.ef-sgr__btn {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 9px 17px;
+  border: 1px solid color-mix(in srgb, var(--sgr-ink) 26%, transparent); border-radius: 999px;
+  background: transparent; color: var(--sgr-ink); font: 600 13px/1.2 var(--body, "DM Sans", sans-serif);
+  cursor: pointer; transition: background 180ms cubic-bezier(.22,1,.36,1), color 180ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+}
+.ef-sgr__btn:hover { background: var(--sgr-accent); border-color: var(--sgr-accent); color: var(--sgr-accent-ink); }
+.ef-sgr__btn:focus-visible { outline: 3px solid var(--sgr-accent); outline-offset: 3px; }
+.ef-sgr__grid { display: grid; grid-template-columns: repeat(var(--ef-sgr-cols), minmax(0, 1fr)); gap: 14px; perspective: 900px; }
+.ef-sgr__tile {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 22px;
+  overflow: hidden; background: var(--sgr-panel); color: var(--sgr-surface); text-align: left; cursor: pointer;
+  isolation: isolate; container-type: inline-size; font-family: inherit;
+  transform-origin: 50% 100%; backface-visibility: hidden;
+  transition: box-shadow 260ms cubic-bezier(.22,1,.36,1);
+}
+.ef-sgr__shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 700ms cubic-bezier(.22,1,.36,1); }
+.ef-sgr__tile::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, #1c1613 24%, transparent) 0%, transparent 26%, transparent 42%, color-mix(in srgb, #1c1613 86%, transparent) 100%);
+}
+.ef-sgr__n {
+  position: absolute; z-index: 2; top: 10px; left: 10px; display: inline-flex; align-items: center;
+  padding: 5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--sgr-surface) 92%, transparent);
+  color: var(--sgr-ink); font: 600 11px/1 var(--body, "DM Sans", sans-serif); letter-spacing: .08em;
+}
+.ef-sgr__g {
+  position: absolute; z-index: 2; top: 8px; right: 8px; box-sizing: content-box;
+  width: clamp(14px, 6cqi, 20px); height: auto; padding: 6px; border-radius: 50%;
+  background: var(--studio-accent, #ff6a45); color: var(--studio-accent-ink, #26100a);
+}
+.ef-sgr__meta { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; min-width: 0; }
+.ef-sgr__w { font: 600 clamp(1rem, 6.2cqi, 1.5rem)/1.1 var(--display, "Syne", sans-serif); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ef-sgr__c { font: 400 clamp(.68rem, 3cqi, .82rem)/1.35 var(--body, "DM Sans", sans-serif); color: color-mix(in srgb, var(--sgr-surface) 86%, transparent); }
+.ef-sgr.is-pending .ef-sgr__tile { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ef-sgr__tile:hover .ef-sgr__shot { transform: scale(1.05); }
+  .ef-sgr__tile:hover { box-shadow: 0 22px 44px -22px color-mix(in srgb, #1c1613 55%, transparent); }
+}
+.ef-sgr__tile:focus-visible { outline: 3px solid var(--sgr-accent); outline-offset: 4px; }
+@media (max-width: 760px) {
+  .ef-sgr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ef-sgr__tile { border-radius: 18px; }
+}
+
+/* Home teaser and Work page hero placement. */
+.story-home .work-teaser { padding-bottom: clamp(70px, 10vw, 130px); }
+.story-home .work-teaser > .section-heading { margin-bottom: 36px; }
+.work-teaser-foot { display: flex; margin-top: 30px; }
+.story-home .work-teaser-foot .story-action { margin-top: 0; }
+.work-page .work-hero { padding-block: clamp(12px, 2.5vw, 32px) clamp(64px, 9vw, 120px); }
+.work-hero-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(28px, 4vw, 48px); flex-wrap: wrap; }
+.work-hero-title { font: 500 clamp(38px, 5.9vw, 84px)/1.02 var(--display, "Syne", sans-serif); letter-spacing: -.05em; margin: 0; color: var(--theme-ink); max-width: 13ch; text-wrap: balance; }
+.work-hero-note { max-width: 330px; font-size: 16px; line-height: 1.55; margin: 0; }
+/* Hero intro: the heading and replay button stay hidden before the script sets the start state.
+   Title words sit in masks, so they rise into place above the grid. */
+html.work-intro .work-hero-head, html.work-intro .ef-sgr__bar { visibility: hidden; }
+.work-hero-title .word-clip { display: inline-block; overflow: clip; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+.work-hero-title .word { display: inline-block; will-change: transform; }
+@media (max-width: 760px) {
+  .story-home .work-hero { padding-block: 8px 72px; }
+  .work-hero-head { display: block; margin-bottom: 24px; }
+  .work-hero-note { margin-top: 16px; font-size: 15px; }
+}
+
+/* ---------- Preview panel: a bottom sheet with a blurred backdrop ---------- */
+.sgr-panel {
+  position: fixed; inset: auto 0 0 0; margin: 0 auto;
+  width: min(1120px, calc(100% - 24px)); max-width: none; max-height: min(92dvh, 960px);
+  border: 0; border-radius: 28px 28px 0 0; padding: 0;
+  background: var(--theme-surface, #ffffe3); color: var(--theme-ink, #4a4a4a);
+  font-family: var(--body, "DM Sans", Arial, sans-serif);
+  overflow: auto; overscroll-behavior: contain;
+  box-shadow: 0 -24px 80px color-mix(in srgb, #1c1613 34%, transparent);
+}
+.sgr-panel::backdrop {
+  background: color-mix(in srgb, #241c17 46%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+}
+.sgr-panel__inner {
+  position: relative; display: grid; grid-template-columns: 1.06fr .94fr;
+  gap: clamp(20px, 3.4vw, 48px); align-items: center;
+  padding: clamp(22px, 3.4vw, 46px);
+}
+.sgr-panel__close {
+  position: absolute; top: 14px; right: 14px; z-index: 4; display: grid; place-items: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--theme-ink, #4a4a4a); color: var(--theme-surface, #ffffe3); cursor: pointer;
+  transition: background 180ms cubic-bezier(.22,1,.36,1), transform 180ms cubic-bezier(.22,1,.36,1);
+}
+.sgr-panel__close:hover { background: var(--theme-ink, #4a4a4a); color: var(--theme-surface, #ffffe3); transform: rotate(90deg); }
+.sgr-panel :focus-visible { outline: 2px solid var(--theme-ink, #4a4a4a); outline-offset: 3px; }
+.sgr-panel__media { min-width: 0; position: relative; }
+.sgr-panel__devices { position: relative; padding: 6px 13% 13% 0; }
+.sgr-panel .device-wrapper.sgr-device { max-width: none; width: 100%; }
+.sgr-panel .device-wrapper.sgr-device--mac { width: 100%; }
+.sgr-panel .device-wrapper.sgr-device--phone { position: absolute; right: 0; bottom: 0; width: 27%; z-index: 2; }
+.sgr-panel .device .screen { background: #0a0b0c; }
+.sgr-panel .device .screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* Mockup screen chrome: an iPhone status bar and a macOS menu bar with a Safari toolbar.
+   Sizes use cqw against the screen width, so the bars scale with the device.
+   The site image sits below the bars, which lowers the page a little and crops the same amount at the bottom. */
+.sgr-panel .device .screen { display: flex; flex-direction: column; container-type: inline-size; }
+.sgr-panel .device .screen img.sgr-shot { flex: 1 1 0; min-height: 0; height: auto; }
+.sgr-chrome { flex: none; background: var(--sgr-bar, #f2f1e6); color: var(--sgr-bar-ink, #222); font-family: -apple-system, "SF Pro Text", "Segoe UI", Arial, sans-serif; line-height: 1; }
+/* iPhone: 402 pt screen, 62 pt top safe area, 9:41 on the left, signal, Wi-Fi and battery on the right. */
+.sgr-status { height: 15.42cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 6.8cqw 0 7.8cqw; font-size: 4.3cqw; font-weight: 600; letter-spacing: -.01em; }
+.sgr-status__icons { display: inline-flex; align-items: center; gap: 1.5cqw; }
+.sgr-status svg { display: block; width: auto; height: 3.2cqw; }
+.sgr-status .sgr-signal { height: 3cqw; }
+.sgr-status .sgr-battery { height: 3.5cqw; }
+.sgr-battery text { fill: var(--sgr-bar, #fff); }
+/* Mac: thin menu bar kept clear of the notch, then a glass Safari toolbar with the address field. */
+.sgr-menubar { height: 3.1cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 1.6cqw; font-size: 1.22cqw; font-weight: 500; }
+.sgr-menus { display: inline-flex; align-items: center; gap: 1.3cqw; white-space: nowrap; }
+.sgr-menus b { font-weight: 700; }
+.sgr-menus .sgr-apple { height: 1.5cqw; width: auto; fill: currentColor; }
+.sgr-menus .sgr-wifi { height: 1.25cqw; width: auto; opacity: .9; }
+.sgr-menus .sgr-battery { height: 1.25cqw; width: auto; opacity: .9; }
+.sgr-toolbar { height: 4.4cqw; display: flex; align-items: center; gap: 1.4cqw; padding: 0 1.6cqw; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.sgr-lights { display: inline-flex; gap: .8cqw; }
+.sgr-lights i { width: 1.25cqw; height: 1.25cqw; border-radius: 50%; }
+.sgr-lights i:nth-child(1) { background: #ff5f57; }
+.sgr-lights i:nth-child(2) { background: #febc2e; }
+.sgr-lights i:nth-child(3) { background: #28c840; }
+.sgr-toolnav, .sgr-toolend { display: inline-flex; align-items: center; gap: 1.4cqw; }
+.sgr-toolbar svg { display: block; width: auto; height: 1.7cqw; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .78; }
+.sgr-address { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: .8cqw; height: 2.9cqw; margin: 0 1.2cqw; border-radius: 999px; background: color-mix(in srgb, currentColor 13%, transparent); font-size: 1.3cqw; font-weight: 500; }
+.sgr-address svg { height: 1.35cqw; opacity: .75; }
+.sgr-address .sgr-lock { opacity: .85; }
+.sgr-domain { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sgr-panel__copy { min-width: 0; padding-top: 20px; }
+.sgr-panel__eyebrow { margin: 0 0 10px; font: 600 11px/1.4 var(--body, "DM Sans", sans-serif); letter-spacing: .1em; text-transform: uppercase; color: var(--theme-ink, #4a4a4a); }
+.sgr-panel__title { margin: 0 0 12px; font: 500 clamp(28px, 3.6vw, 46px)/1.04 var(--display, "Syne", sans-serif); letter-spacing: -.04em; color: var(--theme-ink); }
+.sgr-panel__desc { margin: 0 0 12px; max-width: 46ch; font-size: 16px; line-height: 1.55; }
+.sgr-panel__scope { margin: 0 0 16px; font-size: 13px; line-height: 1.5; color: color-mix(in srgb, var(--theme-ink) 78%, transparent); }
+.sgr-case { margin: 0 0 20px; border-top: 1px solid color-mix(in srgb, var(--theme-ink) 18%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-ink) 18%, transparent); }
+.sgr-case summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; cursor: pointer; list-style: none; font: 600 14px/1.3 var(--body, "DM Sans", sans-serif); }
+.sgr-case summary::-webkit-details-marker { display: none; }
+.sgr-case summary span { display: inline-block; font-size: 20px; line-height: 1; transition: transform 220ms cubic-bezier(.22,1,.36,1); }
+.sgr-case[open] summary span { transform: rotate(45deg); }
+.sgr-case h4 { margin: 8px 0 4px; font: 600 13px/1.4 var(--body, "DM Sans", sans-serif); letter-spacing: .02em; }
+.sgr-case p { margin: 0 0 8px; font-size: 14px; line-height: 1.55; }
+.sgr-case .case-note { margin-bottom: 14px; font-size: 12px; line-height: 1.5; color: color-mix(in srgb, var(--theme-ink) 72%, transparent); }
+.sgr-panel .sgr-panel__open { margin-top: 0; }
+.sgr-panel__nav[hidden], .sgr-case[hidden] { display: none; }
+.sgr-panel__nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
+.sgr-panel__step {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 9px 15px;
+  border: 1px solid color-mix(in srgb, var(--theme-ink) 26%, transparent); border-radius: 999px;
+  background: transparent; color: var(--theme-ink); font: 600 13px/1.2 var(--body, "DM Sans", sans-serif); cursor: pointer;
+  transition: background 180ms cubic-bezier(.22,1,.36,1), color 180ms cubic-bezier(.22,1,.36,1), border-color 180ms;
+}
+.sgr-panel__step:hover { background: var(--theme-ink, #4a4a4a); border-color: var(--theme-ink, #4a4a4a); color: var(--theme-surface, #ffffe3); }
+.sgr-panel__count { min-width: 40px; text-align: center; font: 600 12px/1 var(--body, "DM Sans", sans-serif); letter-spacing: .06em; color: var(--theme-ink, #4a4a4a); }
+@media (max-width: 760px) {
+  .sgr-panel { width: 100%; max-height: 92dvh; border-radius: 22px 22px 0 0; }
+  .sgr-panel__inner { grid-template-columns: 1fr; gap: 16px; align-items: start; padding: 18px 18px 26px; }
+  .sgr-panel__close { top: 10px; right: 10px; width: 40px; height: 40px; }
+  .sgr-panel__media { padding-top: 30px; }
+  .sgr-panel__copy { padding-top: 0; }
+  .sgr-panel__title { font-size: 28px; }
+  .sgr-panel__desc { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ef-sgr__shot, .ef-sgr__tile, .sgr-panel__close, .sgr-case summary span { transition: none !important; }
+  .ef-sgr__tile:hover .ef-sgr__shot { transform: none; }
+  .sgr-panel__close:hover { transform: none; }
+}

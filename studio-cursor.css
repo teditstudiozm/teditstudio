@@ -1,0 +1,40 @@
+html.studio-cursor-on,
+html.studio-cursor-on body,
+html.studio-cursor-on body *{cursor:none!important}
+html.studio-cursor-on.studio-cursor-native,
+html.studio-cursor-on.studio-cursor-native body,
+html.studio-cursor-on.studio-cursor-native body *{cursor:auto!important}
+html.studio-cursor-on.studio-cursor-native input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.studio-cursor-on.studio-cursor-native textarea,
+html.studio-cursor-on.studio-cursor-native [contenteditable="true"]{cursor:text!important}
+html.studio-cursor-on.studio-cursor-native a,
+html.studio-cursor-on.studio-cursor-native button,
+html.studio-cursor-on.studio-cursor-native [role="button"]{cursor:pointer!important}
+.studio-cursor[popover]{
+  inset:0 auto auto 0;
+  margin:0;
+  padding:0;
+  border:0;
+  overflow:visible;
+}
+.studio-cursor{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:2147483647;
+  width:28px;
+  height:28px;
+  margin:0;
+  border-radius:50%;
+  background:#fff;
+  mix-blend-mode:difference;
+  opacity:0;
+  pointer-events:none;
+  transform:translate3d(0,0,0) translate(-50%,-50%) scale(1);
+  transform-origin:center;
+  transition:opacity 150ms ease;
+  will-change:transform;
+}
+html.studio-cursor-visible .studio-cursor{opacity:1}
+html.studio-cursor-native .studio-cursor{opacity:0}
+@media(prefers-reduced-motion:reduce){.studio-cursor{transition:none}}

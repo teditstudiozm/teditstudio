@@ -1,0 +1,169 @@
+/* The customer journey is the composition; all three chapters also read without JS. */
+.story-home{--story-panel:color-mix(in srgb,var(--slate) 12%,var(--theme-surface));--story-ease:cubic-bezier(.22,1,.36,1);--curve-top:0px;--curve-stage-h:100svh}
+.story-home :is(.story-intro,.story-answer,.studio-personal,.studio-offer,.studio-process){padding-block:100px}
+.story-home :is(h2,h3){text-wrap:balance}
+.story-home .story-intro{padding-top:120px;padding-bottom:64px;text-align:center;overflow-x:clip}
+.story-intro-lead{font-size:clamp(21px,2.5vw,34px);line-height:1.4}
+.story-home .story-intro h2{font-size:min(clamp(42px,6.7vw,96px),var(--rotation-fit,999px));line-height:1.04;letter-spacing:-.055em;margin:20px 0 12px}
+.business-rotation{display:block}
+.story-intro-tail{font-size:clamp(21px,2.5vw,34px)}
+.story-intro-bottom{margin-top:48px;display:flex;justify-content:center}
+.story-intro-bottom>p{max-width:34ch;margin-inline:auto;font-size:20px;line-height:1.5;text-wrap:balance}
+.scroll-story{position:relative;overflow-anchor:none}
+.story-stage{display:grid;gap:64px;padding-block:32px 64px}
+.story-chapters{display:grid;gap:64px}
+.story-chapter{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:clamp(32px,6vw,100px);min-width:0}
+.story-home .story-copy h3{font:500 clamp(30px,3.6vw,52px)/1.1 var(--display);letter-spacing:-.045em;margin:0 0 24px;max-width:10ch}
+.story-copy>p{max-width:350px;font-size:18px;line-height:1.65}
+.story-note{font-size:13px;margin-top:12px;text-align:right;color:var(--theme-ink)}
+.story-controls{display:none;align-items:center;justify-content:space-between;gap:16px;padding-top:16px}
+.story-tabs{display:flex;gap:8px}
+.story-tabs button{min-height:44px;padding:8px 18px;background:var(--story-panel);color:var(--theme-ink);border:0;border-radius:24px;font:400 14px var(--body);cursor:pointer}
+.story-tabs button[aria-current=step]{background:var(--theme-ink);color:var(--theme-surface)}
+.story-controls>a{padding:12px 0;font-size:14px}
+.scroll-story[data-pinned=true]{height:340svh}
+.scroll-story[data-pinned=true] .story-stage{position:sticky;top:80px;height:calc(100svh - 100px);padding-block:24px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.scroll-story[data-pinned=true] .story-chapters{display:grid;align-items:center;gap:0}
+.scroll-story[data-pinned=true] .story-chapter{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none}
+.scroll-story[data-pinned=true] .story-chapter:first-child{opacity:1;visibility:visible}
+.scroll-story[data-pinned=true] .story-controls{display:flex}
+.story-home .story-answer{padding-top:80px}
+.story-answer-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start}
+.story-home .story-answer h2{font-size:clamp(38px,4.3vw,64px);max-width:17ch;margin:0}
+.story-answer-copy>p{font-size:20px;max-width:480px}
+.story-action{display:inline-flex;gap:28px;align-items:center;justify-content:space-between;min-height:52px;padding:14px 23px;border-radius:28px;background:var(--theme-ink);color:var(--theme-surface);font:600 15px/1.4 var(--body);margin-top:28px;transition:transform 180ms var(--story-ease)}
+.story-action:hover{transform:translateY(-3px)}
+.story-home .story-action--accent{background:var(--theme-ink);color:var(--theme-surface)}
+.story-home .story-action--accent:hover{background:color-mix(in srgb,var(--theme-ink) 82%,var(--theme-surface));color:var(--theme-surface)}
+.story-home .work-teaser-foot .story-action:hover{background:color-mix(in srgb,var(--theme-ink) 82%,var(--theme-surface));color:var(--theme-surface)}
+.story-action:active{transform:scale(.98)}
+.studio-personal{background:var(--story-panel)}
+.personal-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.personal-heading>p{font-size:20px;max-width:410px;margin-top:28px}
+.personal-heading .personal-location{font-size:16px;margin-top:32px}
+.personal-reasons{display:grid;gap:36px}
+.story-home .personal-reasons h3{font:500 25px/1.2 var(--display);letter-spacing:-.035em;margin:0 0 12px}
+.personal-reasons p{font-size:16px;max-width:480px}
+.story-home .work{display:block;padding-bottom:50px}
+.story-home .work>.section-heading{display:flex;align-items:end;margin-bottom:48px}
+.story-home .work .project{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;margin:0 0 64px;align-items:center}
+.story-home .work .project:nth-of-type(2){grid-template-columns:1fr 1.4fr}
+.story-home .work .project:nth-of-type(2) .project-visual{grid-column:2;grid-row:1}
+.story-home .work .project:nth-of-type(2) .project-copy{grid-column:1;grid-row:1}
+.story-home .project .project-visual{padding:20px;background:var(--story-panel)}
+.story-home .project-copy h3{font-size:34px;max-width:100%}
+.story-home .project-copy .concept-tag{font-size:14px;text-transform:none;letter-spacing:0;color:var(--theme-ink);margin-top:12px}
+.story-home .project-copy>p:not(.project-number){font-size:17px}
+.story-home .project-copy .project-scope{font-size:14px!important}
+.story-home .project-copy .text-link{font-size:16px;border:0}
+.story-home .case-study{border:0}
+.story-home .case-study :is(p,h4,summary){font-size:16px}
+.story-home .case-study .case-note{font-size:13px}
+.studio-process{background:var(--theme-ink);color:var(--theme-surface)}
+.process-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.story-home .studio-process h2{margin:0}
+.studio-process ol{list-style:none;padding:0;margin:0;display:grid;gap:28px}
+.story-home .studio-process h3{font:500 24px var(--display);letter-spacing:-.035em;margin-bottom:10px}
+.studio-process p{font-size:16px;max-width:470px}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.offer-heading>p{font-size:18px;max-width:420px;margin-top:26px}
+.offer-price-label{font-size:18px}
+.offer-price{font:500 clamp(100px,13vw,190px)/1 var(--display);letter-spacing:-.075em;margin:8px 0 16px}
+.offer-payment{font:600 20px/1.4 var(--body);margin-bottom:10px}
+.offer-scope{font-size:18px}
+.offer-includes{list-style:none;padding:0;display:grid;gap:12px;margin:32px 0;font-size:16px}
+.offer-terms{font-size:16px;max-width:470px;margin-bottom:18px}
+.offer-terms strong{display:block;margin-bottom:6px;font-weight:600}
+.offer-notes{font-size:14px;max-width:470px}
+.story-home .contact{border-radius:24px}
+.story-home .contact h2{font-size:clamp(40px,5vw,72px)}
+.story-home .site-footer p{font-size:13px}
+.story-home .site-footer>a:last-child{font-size:13px}
+.story-home .email-link{border:0}
+.story-home .cloud-quote,.story-home .cloud-quote cite{font-size:13px}
+.story-home .cloud-copy>p{font-size:18px}
+.story-home.full-hero .cloud-intro .cloud-kicker,.story-home .cloud-footer button{font-size:13px}
+.rounded-studio.story-home.buttons-nav .site-header nav{font-size:13px}
+.story-home .text-link{border:0;font-size:16px}
+.story-reveal{opacity:1}
+@media(max-width:1000px){
+ .story-chapter{grid-template-columns:.8fr 1.2fr;gap:32px}
+ .story-copy>p{font-size:16px}
+ .story-answer-grid,.personal-grid,.process-layout,.offer-grid{gap:40px}
+ .story-home .work .project{gap:36px}
+}
+@media(max-width:760px){
+ .story-home :is(.story-intro,.story-answer,.studio-personal,.studio-offer,.studio-process){padding-block:64px}
+ .story-home .story-intro{padding-top:72px;padding-bottom:32px}
+ .story-home .story-intro h2{font-size:min(clamp(32px,8.1vw,54px),var(--rotation-fit,999px));margin-block:16px 8px}
+ .story-intro-lead,.story-intro-tail{font-size:22px}
+ .story-intro-bottom{margin-top:32px}
+ .story-intro-bottom>p{font-size:18px;max-width:30ch}
+ .story-chapter{display:flex;flex-direction:column;align-items:stretch;gap:24px}
+ .story-stage{padding-block:24px 40px}
+ .story-chapters{gap:64px}
+ .story-home .story-copy h3{font-size:32px;max-width:100%;margin-bottom:12px}
+ .story-copy>p{max-width:100%;font-size:16px;line-height:1.55}
+ .story-note{font-size:13px;margin-top:8px;line-height:1.4}
+ .story-controls{padding-top:18px;gap:8px}
+ .story-tabs{gap:5px}
+ .story-tabs button{font-size:12px;padding:8px 12px}
+ .story-controls>a{font-size:13px;white-space:nowrap}
+ .story-answer-grid,.personal-grid,.process-layout,.offer-grid{grid-template-columns:1fr;gap:32px}
+ .story-home .story-answer h2{font-size:38px;max-width:17ch}
+ .story-answer-copy>p,.personal-heading>p{font-size:18px}
+ .personal-reasons{gap:28px}
+ .story-home .work>.section-heading{display:block;margin-bottom:32px}
+ .story-home .work .project,.story-home .work .project:nth-of-type(2){display:flex;flex-direction:column;gap:24px;margin-bottom:48px}
+ .story-home .project .project-visual{padding:14px;width:100%}
+ .story-home .project-copy h3{font-size:30px}
+ .story-home .project-copy>p:not(.project-number){font-size:16px}
+ .offer-price{font-size:clamp(110px,30vw,180px)}
+ .story-home .contact h2{font-size:39px}
+}
+@media(max-width:360px){
+ .story-home .story-copy h3{font-size:28px}
+ .story-tabs button{padding-inline:9px;font-size:11px}
+ .story-controls>a{font-size:13px}
+ .story-controls>a{display:none}
+ .rounded-studio.story-home.buttons-nav .site-header nav a{padding-inline:7px}
+}
+@media(max-width:760px) and (max-height:700px){
+ .story-chapter{gap:18px}
+ .story-home .story-copy h3{font-size:28px;margin-bottom:10px}
+ .story-copy>p{font-size:15px;line-height:1.5}
+ .story-controls{padding-top:12px}
+ .story-note{font-size:13px;line-height:1.4}
+}
+/* Curved path between the rotating text and the carousel.
+   Static mode (no JS or reduced motion): the three words sit in a centered stack.
+   Live mode: the panel pins for a short scroll and each word rises from below,
+   slows through a quarter-circle turn and glides off to the left. */
+.curve-story{--curve-focus:50%;--curve-scroll:300svh;position:relative;overflow-anchor:none;overflow-x:clip;margin-block:clamp(16px,3vw,36px) clamp(28px,4vw,56px)}
+.curve-story__stage{position:relative;padding-block:clamp(28px,4vw,48px)}
+.curve-story__line{display:none}
+.curve-story__words{list-style:none;display:flex;flex-direction:column;align-items:center;gap:.16em;margin:0;padding:0;text-align:center}
+.curve-story__word{margin:0;font:500 clamp(34px,5.6vw,84px)/1.04 var(--display);letter-spacing:-.045em;color:var(--theme-ink);text-wrap:balance}
+.curve-story.is-live{height:calc(var(--curve-stage-h) + var(--curve-scroll));margin-bottom:0}
+.curve-story.is-live .curve-story__stage{position:sticky;top:var(--curve-top);height:var(--curve-stage-h);padding:0;overflow:hidden;isolation:isolate}
+.curve-story.is-live .curve-story__line{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-size:100% calc(var(--curve-keep,1) * 100%);mask-size:100% calc(var(--curve-keep,1) * 100%)}
+/* Each part is one full screen. The carousel screen sits one screen down and slides in
+   under the curve screen at the end of the scroll, so the two panels move as one swipe. */
+.story-home .curve-story.is-live+.benefit-section{margin-top:calc(-1 * var(--curve-stage-h));position:relative;z-index:2;height:var(--curve-stage-h);padding:clamp(76px,11svh,100px) 0 clamp(14px,2.4svh,24px);display:flex;flex-direction:column;justify-content:center;overflow-x:clip}
+.curve-story__track{fill:none;stroke:color-mix(in srgb,var(--theme-ink) 9%,transparent);stroke-width:1.5;stroke-linecap:round}
+.curve-story__draw{fill:none;stroke:color-mix(in srgb,var(--theme-ink) 42%,transparent);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.curve-story.is-live .curve-story__words{display:block;position:absolute;inset:0}
+.curve-story.is-live .curve-story__word{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;letter-spacing:-.035em;visibility:hidden;will-change:transform;text-wrap:nowrap}
+@media(max-width:760px){
+ .story-home .curve-story.is-live+.benefit-section{padding-top:72px}
+ .curve-story{--curve-focus:40%;--curve-scroll:240svh;margin-block:8px 24px}
+ .curve-story__word{font-size:clamp(30px,7.8vw,50px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .story-home *{animation:none!important;transition:none!important}
+ .scroll-story[data-pinned=true]{height:auto}
+ .scroll-story[data-pinned=true] .story-stage{position:static;height:auto;display:grid;gap:56px}
+ .scroll-story[data-pinned=true] .story-chapters{display:grid;gap:56px}
+ .scroll-story[data-pinned=true] .story-chapter{grid-area:auto;opacity:1!important;transform:none!important}
+ .story-controls{display:none!important}
+}

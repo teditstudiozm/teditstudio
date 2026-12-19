@@ -1,0 +1,367 @@
+@font-face{
+  font-family:"Fraunces Hero";
+  src:url("assets/fonts/fraunces-connects-light.woff2") format("woff2");
+  font-weight:350;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Tanker";
+  src:url("assets/fonts/tanker-regular.woff2") format("woff2"),
+      url("assets/fonts/tanker-regular.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
+.story-home{
+  --studio-accent:#ff6a45;
+  /* The title word "connects." uses --studio-accent, the same peach as the buttons. */
+  --studio-accent-light:#ffa78c;
+  --studio-accent-ink:#26100a;
+  --studio-accent-strong:#e55f3e;
+  --studio-accent-deep:#be4f33;
+  --cloud-warm:#ffb067;
+}
+.cloud-preview,.cloud-preview img,.cloud-detail{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.cloud-preview img{object-fit:cover}
+.cloud-detail{opacity:0;transition:opacity 520ms ease-out}
+.cloud-art.has-detail .cloud-detail{opacity:1}
+/* Soft dark layer over the clouds and hands to calm the bright sky. It sits above the picture and below the text. */
+.story-home .cloud-veil{display:block;z-index:5;background:rgba(24,14,10,.12)}
+/* Hero: Tanker caps sit top left, with "connects." right under them. */
+.story-home .hero-copy{
+  position:absolute;
+  z-index:6;
+  inset:0;
+  padding:clamp(104px,14svh,172px) max(4%,28px) 0 max(5%,32px);
+  margin:0;
+  width:auto;
+  text-align:left;
+}
+.story-home .cloud-warmth{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    radial-gradient(78% 62% at 74% 32%,color-mix(in srgb,var(--cloud-warm) 78%,transparent),transparent 70%),
+    radial-gradient(62% 54% at 96% 4%,color-mix(in srgb,var(--studio-accent) 52%,transparent),transparent 76%),
+    linear-gradient(180deg,transparent 46%,color-mix(in srgb,#ff9a55 20%,transparent));
+  mix-blend-mode:soft-light;
+}
+.story-home .cloud-copy .hero-title{
+  margin:0;
+  font:400 clamp(55px,8.7vw,156px)/.84 "Tanker",var(--display);
+  letter-spacing:.012em;
+  color:var(--ivory);
+  text-shadow:0 2px 22px #2b211b80;
+  min-height:1.69em;
+}
+.hero-title__line{display:block;white-space:nowrap}
+/* "CONNECTS." sits under the first line, so the hands stay clear on the right. */
+.story-home .cloud-copy .hero-title__line--accent{
+  margin:0;
+  font-size:clamp(46px,6.9vw,112px);
+  color:var(--studio-accent);
+  text-shadow:0 2px 24px #2b211b66;
+}
+.hero-actions{
+  display:flex;
+  align-items:flex-start;
+  margin-top:clamp(18px,2.4vw,28px);
+}
+.story-home .hero-actions .round-action{
+  margin:0;
+  background:var(--studio-accent);
+  color:var(--studio-accent-ink);
+}
+.story-home .hero-actions .round-action:hover{background:var(--studio-accent-light)}
+/* From Uiverse.io by Saad3092003 - https://uiverse.io/Saad3092003/unlucky-panther-70
+   MIT License, Copyright (c) cssbuttons-io, cssbuttons-io (cssbuttons.io), Saad3092003 (Saad Shaikh)
+   Adapted to the Studio palette: an ivory circle with a soft glow.
+   The animation keeps the timing and the motion of the original. */
+.hero-cta{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  width:auto;
+  max-width:100%;
+  height:3.125rem;
+  color:var(--studio-accent-ink);
+  text-decoration:none;
+  outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.hero-cta__circle{
+  transition:all .45s cubic-bezier(.65,0,.076,1);
+  position:absolute;
+  left:0;
+  top:0;
+  display:block;
+  margin:0;
+  width:3.125rem;
+  height:100%;
+  background:var(--ivory);
+  border-radius:1.625rem;
+  box-shadow:0 0 5px 1px color-mix(in srgb,var(--ivory) 95%,transparent),0 6px 18px color-mix(in srgb,var(--charcoal) 18%,transparent);
+}
+.hero-cta__arrow{
+  transition:all .45s cubic-bezier(.65,0,.076,1);
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:.85rem;
+  margin:auto;
+  width:1.125rem;
+  height:.125rem;
+  background:none;
+}
+.hero-cta__arrow::before{
+  position:absolute;
+  content:"";
+  top:-.29rem;
+  right:.0625rem;
+  width:.625rem;
+  height:.625rem;
+  border-top:.125rem solid currentColor;
+  border-right:.125rem solid currentColor;
+  transform:rotate(45deg);
+}
+.hero-cta__text{
+  transition:all .45s cubic-bezier(.65,0,.076,1);
+  position:relative;
+  display:block;
+  padding:0 1.1rem 0 calc(3.125rem + .9rem);
+  margin:0;
+  color:color-mix(in srgb,var(--studio-accent-ink) 82%,transparent);
+  font:700 12px/1.6 var(--body);
+  letter-spacing:.055em;
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.hero-cta:is(:hover,:focus-visible) .hero-cta__circle{
+  width:100%;
+  box-shadow:0 0 10px 2px var(--ivory),0 10px 24px color-mix(in srgb,var(--charcoal) 24%,transparent);
+}
+.hero-cta:is(:hover,:focus-visible) .hero-cta__text{
+  transform:translate(-1.46rem,0);
+  color:var(--studio-accent-ink);
+}
+.hero-cta:is(:hover,:focus-visible) .hero-cta__arrow{
+  background:var(--studio-accent-ink);
+  transform:translate(9.43rem,0);
+}
+.hero-cta:active .hero-cta__circle{
+  transform:scale(.9);
+  transition:all .3s;
+  box-shadow:0 0 5px .5px color-mix(in srgb,var(--ivory) 85%,transparent),0 4px 12px color-mix(in srgb,var(--charcoal) 18%,transparent);
+}
+.hero-cta:active .hero-cta__text{color:color-mix(in srgb,var(--studio-accent-ink) 72%,transparent)}
+.hero-cta:active .hero-cta__arrow{
+  transform:translate(9.6rem,0);
+  transition:all .3s;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-cta__circle,.hero-cta__arrow,.hero-cta__text{transition:none}
+}
+/* A light scroll cue sits between the hands. */
+.story-home .cloud-footer{
+  left:max(5%,32px);
+  right:max(5%,32px);
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+}
+.hero-work-link{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-height:52px;
+  padding:0 4px;
+  color:#2b1c14;
+  font:300 12px/1.2 var(--body);
+  text-decoration:none;
+  text-shadow:0 1px 6px #fffbe8cc;
+  white-space:nowrap;
+  opacity:.68;
+  transition:opacity 180ms ease-out;
+}
+.hero-work-link:hover,.hero-work-link:focus-visible{opacity:.92}
+.hero-work-link__label{font-weight:300;letter-spacing:.02em}
+.hero-work-link__arrow{
+  display:block;
+  color:#2b1c14;
+  font:300 24px/1 var(--body);
+  animation:hero-arrow-bob 2400ms ease-in-out infinite;
+}
+@keyframes hero-arrow-bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(7px)}
+}
+/* Tablet: bigger type, centred like the desktop. */
+@media(min-width:761px) and (max-width:1100px){
+  .story-home .cloud-copy .hero-title{font-size:clamp(68px,10.8vw,125px)}
+  .story-home .cloud-copy .hero-title__line--accent{font-size:clamp(55px,8.5vw,106px)}
+}
+/* Phone: one screen, four stacked lines, one full-width button, small quote. */
+@media(max-width:760px){
+  .story-home.full-hero .cloud-intro{display:contents}
+  /* Beats the phone rule in studio-rounded.css that makes .cloud-copy static. */
+  .story-home.full-hero .cloud-intro .hero-copy{
+    position:absolute;
+    margin:0;
+    display:flex;
+    flex-direction:column;
+    padding:clamp(84px,13svh,116px) 20px calc(104px + env(safe-area-inset-bottom));
+  }
+  .story-home .cloud-copy .hero-title{
+    font-size:clamp(55px,19vw,95px);
+    line-height:.84;
+    letter-spacing:.005em;
+  }
+  .hero-title__line{display:contents;white-space:normal}
+  .story-home.full-hero .cloud-copy .hero-title__line--accent{font-size:inherit}
+  .hero-word{display:block;white-space:nowrap}
+  .hero-word--accent{margin-top:.05em}
+  .story-home .hero-actions{
+    margin-top:auto;
+    flex-direction:column;
+    align-items:stretch;
+    padding-top:24px;
+  }
+  .story-home .hero-actions .hero-cta{height:54px;align-self:center}
+  .story-home .hero-actions .hero-cta__text{font-size:13px;padding:0 1.1rem 0 calc(3.375rem + 1rem)}
+  .story-home .hero-actions .hero-cta__circle{width:3.375rem;border-radius:1.6875rem}
+  .story-home .hero-actions .hero-cta__arrow{left:.975rem}
+  .story-home .hero-actions .hero-cta:is(:hover,:focus-visible) .hero-cta__circle{width:100%}
+  .story-home .hero-actions .hero-cta:is(:hover,:focus-visible) .hero-cta__text{transform:translate(-1.64rem,0)}
+  .story-home .hero-actions .hero-cta:is(:hover,:focus-visible) .hero-cta__arrow{transform:translate(10.08rem,0)}
+  .story-home .hero-actions .hero-cta:active .hero-cta__arrow{transform:translate(10.3rem,0)}
+  .story-home .hero-actions .round-action{
+    width:100%;
+    box-sizing:border-box;
+    min-height:54px;
+    padding:15px 20px;
+    gap:14px;
+    font-size:15px;
+  }
+  .story-home .hero-work-link{min-height:40px;padding:0;font-size:13px}
+  /* Hands sit above the button on phones. The bottom offset keeps the gap on tall and short screens. */
+  .full-hero .cloud-hands{left:-64%;width:200%}
+  .full-hero .cloud-hands img{object-position:center calc(100% - 135px)}
+  .full-hero .cloud-footer{
+    left:20px;
+    right:20px;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    display:flex;
+    flex-direction:column-reverse;
+    align-items:center;
+    gap:8px;
+    text-align:center;
+    line-height:1.4;
+  }
+  .story-home .cloud-quote,
+  .story-home .cloud-quote p,
+  .story-home .cloud-quote cite{display:inline;font-size:10.5px;margin:0}
+  .story-home .cloud-quote cite{margin-left:.3em;white-space:nowrap}
+}
+/* Short phones: smaller hands fit between the heading and the button. */
+@media(max-width:760px) and (max-height:740px){
+  .full-hero .cloud-hands{width:180%}
+  .full-hero .cloud-hands img{object-position:center calc(100% - 125px)}
+}
+/* Gooey word switcher, adapted from the Enrichr Library element (https://enrichr.dev).
+   One word melts into the next through an SVG goo filter: a blur, then a steep alpha threshold. */
+.business-rotation.ef-gws{display:block;min-height:0;color:var(--studio-accent-strong)}
+.story-home .story-intro-bottom .story-accent{color:inherit}
+.ef-gws__stage{position:relative;display:block}
+.ef-gws__size{display:grid;visibility:hidden;pointer-events:none}
+.ef-gws__size>span{grid-area:1/1}
+.ef-gws__goo{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}
+.ef-gws__w{grid-area:1/1;justify-self:center;transform-origin:50% 50%;display:block;will-change:transform,filter,opacity}
+.ef-gws__w+.ef-gws__w{opacity:0}
+.ef-gws__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.ef-gws__defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.ef-gws__w{will-change:auto}}
+/* Small neutral hover and selection details. Peach stays on the title, the rotating words and the clouds. */
+.story-home.rounded-studio.buttons-nav .site-header .nav-contact:hover{background:color-mix(in srgb,var(--theme-ink) 84%,var(--theme-surface));color:var(--theme-surface)}
+.story-home.rounded-studio.buttons-nav .site-header[data-surface=hero] .nav-contact:hover{background:var(--gray);color:var(--charcoal)}
+.story-home .contact .email-link{color:var(--ivory)}
+.story-home .story-rotation-controls a{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.story-home .story-rotation-controls a span{color:inherit}
+.story-home .hero-work-link__arrow{color:#2b1c14}
+.story-home .site-footer>a:last-child:hover{color:var(--slate)}
+.story-home ::selection{background:color-mix(in srgb,var(--theme-ink) 20%,transparent)}
+
+.benefit-section,.how-section{scroll-margin-top:90px}
+.benefit-section{padding-bottom:24px}
+.how-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(14px,2.4vw,32px);
+}
+.how-grid>li{
+  background:var(--story-panel);
+  border-radius:24px;
+  padding:clamp(16px,2.2vw,30px);
+  min-width:0;
+}
+.how-grid h3{
+  font:500 clamp(22px,2.3vw,34px)/1.1 var(--display);
+  letter-spacing:-.035em;
+  margin:0 0 12px;
+}
+.how-grid p{margin:0;line-height:1.55}
+.how-section{padding-block:clamp(50px,8vw,100px)}
+.how-section h2{margin:0 0 26px}
+.how-grid{list-style:none;padding:0;margin:0;counter-reset:step}
+.how-grid>li{counter-increment:step}
+.how-grid>li::before{
+  content:counter(step,decimal-leading-zero);
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:var(--studio-accent,#ff6a45);
+  color:var(--studio-accent-ink,#26100a);
+  font:600 13px/1.2 var(--body);
+  margin-bottom:22px;
+}
+@media(max-width:760px){
+  .how-grid{grid-template-columns:1fr}
+}
+
+/* Word-by-word heading reveal, learned from the FORM & FINISH case study. */
+.hero-title .hero-word{display:inline-block}
+.hero-title.words-pending:not(.in-view) .hero-word{opacity:0;transform:translateY(.35em)}
+.hero-title.words-pending.in-view .hero-word{animation:hero-word-in 1000ms cubic-bezier(.22,1,.36,1) var(--word-delay,0ms) both}
+@keyframes hero-word-in{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:translateY(0)}}
+.story-home #work .word-clip,.story-home #your-website .word-clip,.story-home #process .word-clip,.story-home #contact .word-clip{display:inline-block;overflow:clip;vertical-align:bottom;padding-bottom:.12em;margin-bottom:-.12em}
+.story-home .word{display:inline-block}
+.story-home .words-pending:not(.in-view) .word{opacity:.15;transform:translateY(100%)}
+.story-home .words-pending.in-view .word{animation:word-in 1100ms cubic-bezier(.22,1,.36,1) var(--word-delay,0ms) both}
+@keyframes word-in{from{opacity:.15;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+
+/* First-visit cloud cover opener on the home hero. The head script sets html.hero-open before paint,
+   so the cover shows at once with no flash of the hero. The script parts the two cream cloud banks
+   with transforms only, then removes the class and the cover. */
+.hero-opener{display:none}
+html.hero-open .hero-opener{display:block;position:fixed;inset:0;z-index:200;overflow:hidden;pointer-events:none}
+.hero-opener__half{position:absolute;top:0;bottom:0;width:58vw;will-change:transform}
+.hero-opener__half svg{display:block;width:100%;height:100%}
+.hero-opener__half--l{left:0}
+.hero-opener__half--r{right:0}
+.hero-opener__half--r svg{transform:scaleX(-1)}
+.hero-opener__mark{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:var(--studio-accent-ink,#26100a)}
+.hero-opener__mark img{width:clamp(128px,36vw,184px);height:auto}
+.hero-opener__line{display:block;width:clamp(120px,38vw,190px);height:2px;border-radius:2px;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+.hero-opener__line i{display:block;width:100%;height:100%;border-radius:inherit;background:var(--studio-accent,#ff6a45);transform:scaleX(0);transform-origin:0 50%}

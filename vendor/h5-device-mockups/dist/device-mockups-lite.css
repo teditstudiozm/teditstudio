@@ -1,0 +1,115 @@
+.device-wrapper{
+  max-width: 300px;
+  width: 100%;
+}
+.device{
+  position: relative;
+  background-size: cover;
+}
+.device::after{
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-size: cover;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.device .screen{
+  position: absolute;
+  background-size: cover;
+  pointer-events: auto;
+  border-radius: 8px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.device .button{
+  position: absolute;
+  cursor: pointer;
+}
+.device[data-device=iPhone17Pro][data-orientation=portrait]::before{
+  inset: 1.76% 3.741307% 1.753333% 3.671766%;
+  border-radius: 12.618297%/5.803911%;
+}
+.device[data-device=MacBookPro14M6][data-orientation=landscape]::before{
+  inset: 2.516054% 10.275222% 12.007095% 10.275222%;
+  border-radius: 1.154288% 1.154288% 0 0/1.777274% 1.777274% 0 0;
+}
+.device[data-device=iPhone17Pro]::before{
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: #0a0b0c;
+  box-shadow: 0 0 0 1px #0a0b0c;
+}
+.device[data-device=iPhone17Pro] .screen{
+  border-radius: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.device[data-device=iPhone17Pro][data-orientation=portrait] .screen{
+  -webkit-mask-image: url(../device-mockups/iPhone17Pro/portrait_mask.svg);
+  mask-image: url(../device-mockups/iPhone17Pro/portrait_mask.svg);
+}
+.device[data-device=MacBookPro14M6]::before{
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: #0a0b0c;
+  box-shadow: 0 0 0 1px #0a0b0c;
+}
+.device[data-device=MacBookPro14M6] .screen{
+  border-radius: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.device[data-device=MacBookPro14M6][data-orientation=landscape] .screen{
+  -webkit-mask-image: url(../device-mockups/MacBookPro14M6/landscape_mask.svg);
+  mask-image: url(../device-mockups/MacBookPro14M6/landscape_mask.svg);
+}
+.device[data-device=iPhone17Pro][data-orientation=portrait][data-color=silver]{
+  padding-bottom: 208.6230876217%;
+}
+.device[data-device=iPhone17Pro][data-orientation=portrait][data-color=silver] .screen{
+  top: 1.76%;
+  left: 3.6717663421%;
+  width: 92.5869262865%;
+  height: 96.4866666667%;
+}
+.device[data-device=iPhone17Pro][data-orientation=portrait][data-color=silver]::after{
+  content: "";
+  background-image: url(../device-mockups/iPhone17Pro/portrait_silver.svg);
+  z-index: 1;
+}
+.device[data-device=iPhone17Pro][data-orientation=portrait][data-color=silver] .button{
+  display: none;
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+}
+.device[data-device=MacBookPro14M6][data-orientation=landscape][data-color=silver]{
+  padding-bottom: 60.3674254442%;
+}
+.device[data-device=MacBookPro14M6][data-orientation=landscape][data-color=silver] .screen{
+  top: 2.5160538028%;
+  left: 10.2752220812%;
+  width: 79.4495558376%;
+  height: 85.4768513196%;
+}
+.device[data-device=MacBookPro14M6][data-orientation=landscape][data-color=silver]::after{
+  content: "";
+  background-image: url(../device-mockups/MacBookPro14M6/landscape_silver.svg);
+  z-index: 1;
+}
+.device[data-device=MacBookPro14M6][data-orientation=landscape][data-color=silver] .button{
+  display: none;
+  top: 0%;
+  left: 0%;
+  width: 100%;
+  height: 100%;
+}

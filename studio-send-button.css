@@ -1,0 +1,41 @@
+/* From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/fat-zebra-11
+MIT License, Copyright (c) marcelodolza (Marcelo Dolza)
+Letter wave adapted for the Studio header "Let's talk" pill button. */
+
+.rounded-studio .site-header .nav-contact.nav-send-button {
+  --nsb-wave-accent: var(--studio-accent, #ff6a45);
+}
+.rounded-studio .site-header .nav-contact.nav-send-button .nav-send-button__text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+.rounded-studio .site-header .nav-contact.nav-send-button .nav-send-button__text > span {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.rounded-studio .site-header .nav-contact.nav-send-button:hover .nav-send-button__text > span,
+.rounded-studio .site-header .nav-contact.nav-send-button:focus-visible .nav-send-button__text > span {
+  animation: nsb-wave 0.5s ease forwards calc(var(--i) * 0.02s);
+}
+@keyframes nsb-wave {
+  30% {
+    transform: translateY(4px);
+  }
+  50% {
+    transform: translateY(-3px);
+    color: var(--nsb-wave-accent);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rounded-studio .site-header .nav-contact.nav-send-button:hover .nav-send-button__text > span,
+  .rounded-studio .site-header .nav-contact.nav-send-button:focus-visible .nav-send-button__text > span {
+    animation: none !important;
+  }
+}

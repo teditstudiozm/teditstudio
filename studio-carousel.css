@@ -1,0 +1,136 @@
+/* Enrichr Library · https://enrichr.dev
+   Image carousel 3D (coverflow), adapted for the Studio benefits row:
+   three videos, titles only, placed on the page background. */
+.ef-ic{width:100%}
+.rounded-studio .benefit-heading{max-width:24ch;margin:0 auto clamp(22px,3vw,36px);text-align:center;font:500 clamp(30px,3.8vw,48px)/1.08 var(--display);letter-spacing:-.045em;text-wrap:balance}
+.ef-ic__wrap{
+  --ef-card:32%;
+  position:relative;
+  box-sizing:border-box;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  outline:none;
+}
+.ef-ic__wrap:focus-visible{box-shadow:inset 0 0 0 2px var(--theme-ink);border-radius:24px}
+.ef-ic__stage{
+  position:relative;
+  aspect-ratio:2/1;
+  perspective:1100px;
+  perspective-origin:50% 44%;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.ef-ic__stage.is-drag{cursor:grabbing}
+.ef-ic__floor{
+  position:absolute;
+  left:50%;
+  bottom:9%;
+  width:58%;
+  height:9%;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--theme-ink) 20%,transparent),transparent 70%);
+  pointer-events:none;
+}
+.ef-ic__cards{position:absolute;inset:0;transform-style:preserve-3d}
+.ef-ic__card{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:var(--ef-card);
+  aspect-ratio:1/1;
+  margin:0;
+  border-radius:18px;
+  overflow:hidden;
+  transform-origin:50% 50%;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:color-mix(in srgb,var(--theme-ink) 88%,#000);
+  box-shadow:0 18px 28px -16px color-mix(in srgb,var(--theme-ink) 55%,transparent);
+  will-change:transform;
+}
+.ef-ic__card.is-active{
+  box-shadow:
+    0 0 0 3px var(--theme-ink,#4a4a4a),
+    0 0 0 4px color-mix(in srgb,var(--theme-ink) 22%,transparent),
+    0 30px 40px -18px color-mix(in srgb,var(--theme-ink) 60%,transparent);
+}
+.ef-ic__art{position:absolute;inset:0}
+.ef-ic__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* The titles sit under the videos, in one slot. Nothing covers a card.
+   All three share a grid cell, so the slot is as tall as the longest title and never jumps.
+   The carousel sets their opacity and blur on every frame. There is no CSS transition. */
+.ef-ic__titles{
+  display:grid;
+  justify-items:center;
+  margin:0.6rem 0 0;
+  text-align:center;
+}
+.ef-ic__lbl{
+  grid-area:1/1;
+  width:100%;
+  margin:0;
+  font:500 clamp(17px,1.7vw,22px)/1.14 var(--display);
+  letter-spacing:-.025em;
+  color:var(--theme-ink);
+  opacity:0;
+  visibility:hidden;
+  filter:blur(6px);
+  pointer-events:none;
+  will-change:opacity,filter;
+}
+.ef-ic__shade{position:absolute;inset:0;background:#0c1e18;opacity:0;pointer-events:none}
+.ef-ic__bar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(18px,4vw,44px);
+  padding:0.9rem 0 0;
+}
+.ef-ic__cap{margin:0;min-width:4.5rem;text-align:center}
+.ef-ic__num{
+  font-size:0.7rem;
+  font-weight:700;
+  letter-spacing:0.18em;
+  color:color-mix(in srgb,var(--theme-ink) 70%,transparent);
+}
+.ef-ic__btn{
+  flex:0 0 auto;
+  width:2.75rem;
+  height:2.75rem;
+  border-radius:50%;
+  border:1.5px solid color-mix(in srgb,var(--theme-ink) 32%,transparent);
+  background:transparent;
+  color:var(--theme-ink);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:background 200ms,color 200ms,border-color 200ms;
+}
+.ef-ic__btn:hover{background:color-mix(in srgb,var(--theme-ink) 10%,transparent);color:var(--theme-ink);border-color:var(--theme-ink)}
+.ef-ic__btn:focus-visible{outline:2px solid var(--theme-ink);outline-offset:2px}
+
+/* The heading, cards, titles and arrows share one screen, so the stage width follows the screen height. */
+@media(min-width:761px){
+  .benefit-carousel{max-width:min(1040px,calc((100svh - 348px) * 2));margin-inline:auto}
+}
+@media(min-width:761px) and (max-height:720px){
+  .rounded-studio .benefit-heading{font-size:clamp(26px,3vw,36px);margin-bottom:18px}
+  .benefit-carousel{max-width:min(1040px,calc((100svh - 286px) * 2))}
+}
+
+@media(max-width:760px){
+  .ef-ic__wrap{--ef-card:50%}
+  .ef-ic__stage{aspect-ratio:1/1.06}
+  .ef-ic__card{border-radius:16px}
+  .ef-ic__bar{padding-top:0.75rem}
+  .ef-ic__titles{margin-top:0.5rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .ef-ic__btn{transition:none}
+  .ef-ic__lbl{filter:none;will-change:auto}
+}

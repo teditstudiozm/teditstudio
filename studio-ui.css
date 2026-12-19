@@ -1,0 +1,84 @@
+/* Small responses around the Studio's larger scroll story. */
+.rounded-studio{
+  --glass-ease:cubic-bezier(.22,1,.36,1);
+  --glass-fill:color-mix(in srgb,var(--theme-surface) 68%,transparent);
+  --glass-blur:blur(26px) saturate(170%);
+  --glass-edge:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent);
+  --glass-shadow:0 10px 34px color-mix(in srgb,var(--charcoal) 14%,transparent);
+}
+
+/* One motion for every control: same lift, same press, same arrow nudge. */
+.rounded-studio :is(button,.round-action,.story-action,.glass-action,.wizard-primary,.wizard-back):not(.magnetic-action):not(.wa-interactive){
+  transition:background-color 180ms var(--glass-ease),color 180ms var(--glass-ease),border-color 180ms var(--glass-ease),box-shadow 180ms var(--glass-ease),transform 200ms var(--glass-ease),scale 140ms var(--glass-ease);
+}
+.rounded-studio :is(button,.round-action,.story-action,.glass-action,.wizard-primary,.wizard-back):not(.magnetic-action):not(.wa-interactive):active:not(:disabled){scale:.975}
+.rounded-studio :is(.round-action,.story-action,.glass-action,.wizard-primary,.wizard-back):not(.magnetic-action):not(.wa-interactive)>:is(span,svg):last-child{
+  display:inline-block;
+  transition:transform 220ms var(--glass-ease);
+}
+@media(hover:hover) and (pointer:fine){
+  .rounded-studio :is(.round-action,.story-action,.glass-action,.nav-contact,.wizard-primary,.wizard-back):not(.magnetic-action):not(.wa-interactive):hover{transform:translateY(-2px)}
+  .rounded-studio :is(.round-action,.story-action,.glass-action,.wizard-primary,.wizard-back):not(.magnetic-action):not(.wa-interactive):hover>:is(span,svg):last-child{transform:translate(3px,-3px)}
+}
+
+/* Magnetic buttons move an inner surface instead, so they keep their own rules. */
+.rounded-studio .round-action.magnetic-action{display:inline-grid;position:relative;padding:0;min-height:50px;background:transparent;color:var(--ivory);transform:none;transition:none;isolation:isolate}
+.magnetic-action::before{content:'';position:absolute;inset:-8px;z-index:-1}
+.rounded-studio .round-action.magnetic-action>.magnetic-visual{display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:50px;padding:13px 21px;border-radius:50px;background:var(--ivory);color:var(--charcoal);font:inherit;transform:translate3d(var(--wa-x,0px),var(--wa-y,0px),0);transition:scale 140ms cubic-bezier(.22,1,.36,1),background-color 180ms}
+.magnetic-action .action-arrow{display:inline-block;font-size:22px;line-height:1;transition:transform 220ms var(--glass-ease)}
+.magnetic-action:active>.magnetic-visual{scale:.975}
+.magnetic-action:hover>.magnetic-visual{background:var(--gray)}
+@media(hover:hover) and (pointer:fine){.magnetic-action:hover .action-arrow{transform:translate(3px,-3px)}}
+
+/* Letter wave: each letter dips, turns peach and settles back, like the header button. */
+.rounded-studio :is(.round-action,.story-action,.glass-action,.wizard-primary):not(.magnetic-action) .wave-label{display:inline-block;min-width:0;max-width:100%}
+.rounded-studio :is(.round-action,.story-action,.glass-action,.wizard-primary,.wa-interactive) .wave-letter{display:inline-block}
+.rounded-studio :is(.round-action,.story-action,.glass-action,.wizard-primary,.wa-interactive):not(:disabled):is(:hover,:focus-visible) .wave-letter{animation:studio-wave .5s ease forwards calc(var(--i,0) * .02s)}
+@keyframes studio-wave{
+  30%{transform:translateY(4px)}
+  50%{transform:translateY(-3px);color:var(--wave-accent,var(--studio-accent,#ff6a45))}
+  100%{transform:translateY(0)}
+}
+
+/* Theme toggle icons. */
+.rounded-studio .theme-toggle .theme-icon-moon,.rounded-studio .theme-toggle .theme-icon-sun{display:block;grid-area:1/1;transition:opacity 180ms cubic-bezier(.22,1,.36,1),transform 280ms cubic-bezier(.22,1,.36,1)}
+.rounded-studio .theme-toggle .theme-icon-moon{opacity:1;transform:rotate(0) scale(1)}
+.rounded-studio .theme-toggle .theme-icon-sun{opacity:0;transform:rotate(-35deg) scale(.65)}
+:root[data-theme=dark] .rounded-studio .theme-toggle .theme-icon-moon{opacity:0;transform:rotate(35deg) scale(.65)}
+:root[data-theme=dark] .rounded-studio .theme-toggle .theme-icon-sun{opacity:1;transform:rotate(0) scale(1)}
+
+.case-study.is-transitioning{overflow:hidden}
+.case-study.is-transitioning>div{transform-origin:top}
+
+/* ---- Glass: one surface, used by the nav island, the dialog and the enquiry form. */
+.rounded-studio.buttons-nav .site-header[data-surface=hero]{--nav-ink:#2b211b}
+.buttons-nav .site-header::before,
+.contact-dialog,
+.rounded-enquire .enquiry-form-wrap{
+  background:var(--glass-fill);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge),var(--glass-shadow);
+}
+.rounded-enquire .form-field :is(input,select,textarea){
+  background:var(--glass-fill);
+  -webkit-backdrop-filter:var(--glass-blur);
+  backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-edge);
+  transition:background-color 180ms var(--glass-ease),border-color 180ms var(--glass-ease),box-shadow 180ms var(--glass-ease);
+}
+.rounded-enquire .form-field :is(input,select,textarea):focus{
+  box-shadow:var(--glass-edge),0 0 0 3px color-mix(in srgb,var(--theme-accent) 22%,transparent);
+}
+.contact-dialog[open]{animation:glass-pop 220ms var(--glass-ease)}
+@keyframes glass-pop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+
+@media(prefers-reduced-motion:reduce){
+  .rounded-studio :is(button,.round-action,.story-action,.glass-action,.wizard-primary,.wizard-back),
+  .rounded-studio .theme-toggle svg,
+  .rounded-studio .magnetic-action>.magnetic-visual,
+  .rounded-studio :is(.round-action,.story-action,.glass-action,.wizard-primary,.wizard-back)>:is(span,svg):last-child{transition:none!important;scale:1!important;transform:none!important}
+  .rounded-studio .wave-letter{animation:none!important}
+  .rounded-studio .round-action.magnetic-action>.magnetic-visual{transform:none!important}
+  .contact-dialog[open]{animation:none}
+}
