@@ -115,6 +115,8 @@
       header.dataset.menuOpen=String(open);
       menu.setAttribute('aria-expanded',String(open));
       menu.setAttribute('aria-label',open?'Close menu':'Open menu');
+      // Keep focus in the menu while it is open.
+      document.querySelectorAll('main,footer').forEach(el=>{el.inert=open;});
       if(open&&keyboard){const first=nav.querySelector('a');if(first)first.focus({preventScroll:true});}
     };
     menu.addEventListener('click',event=>setMenu(header.dataset.menuOpen!=='true',event.detail===0));
