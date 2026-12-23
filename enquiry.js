@@ -39,7 +39,7 @@
     steps.forEach((step,i)=>{step.hidden=i!==index;});
     progress.forEach((item,i)=>{if(i===index)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');item.dataset.complete=String(i<index);});
     count.hidden=false;count.textContent=`Step ${index+1} of 3`;steps[index].querySelector('h2').setAttribute('aria-describedby',count.id);
-    next.hidden=index===2;back.hidden=index===0;submit.hidden=index!==2;field('quote-review').hidden=index!==2;
+    next.hidden=index===2;back.hidden=index===0;submit.hidden=index!==2;const whatsappSend=field('quote-whatsapp-send');if(whatsappSend)whatsappSend.hidden=index!==2;field('quote-review').hidden=index!==2;
     document.title=`Step ${index+1} of 3: ${titles[index]} — Tedits Studio`;
     syncWebsite();if(index===2)review();
     if(historyMode!=='none'){const state={...history.state,teditsEnquiryStep:index};if(historyMode==='replace')history.replaceState(state,'');else history.pushState(state,'',`#enquiry-${index+1}`);}
@@ -72,17 +72,22 @@
     try{
       const data=new FormData(form);
       for(const name of ['name','email','business','message','existing_website','whatsapp'])if(data.has(name))data.set(name,String(data.get(name)).trim());
-      const waText=encodeURIComponent(`Hi, I'd like to enquire about a website.\n\nName: ${field('quote-name').value.trim()}\nEmail: ${field('quote-email').value.trim()}${field('quote-business').value.trim()?`\nBusiness: ${field('quote-business').value.trim()}`:''}\nNeed: ${selectedNeed()}${field('quote-details').value.trim()?`\n\n${field('quote-details').value.trim()}`:''}\nTiming: ${field('quote-timeline').value||'Flexible / not sure'}${field('quote-whatsapp').value.trim()?`\nWhatsApp: ${field('quote-whatsapp').value.trim()}`:''}`);
-      window.open(`https://wa.me/260975996792?text=${waText}`,'_blank');
       const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
       if(!response.ok)throw new Error('Submission failed');
       sent=true;form.reset();syncWebsite();field('quote-steps').hidden=true;field('quote-controls').hidden=true;field('quote-privacy').hidden=true;
-      form.querySelector('.enquiry-progress').hidden=true;count.hidden=true;success.hidden=false;status.dataset.state='success';status.textContent='Your enquiry has been sent. A WhatsApp message has also been opened.';
+      form.querySelector('.enquiry-progress').hidden=true;count.hidden=true;success.hidden=false;status.dataset.state='success';status.textContent='Your enquiry has been sent.';
       document.title='Enquiry sent — Tedits Studio';locate();field('quote-success-title').focus({preventScroll:true});
     }catch(_){
       status.dataset.state='error';status.textContent='Your enquiry could not be sent. Your answers are still here. Please try again, or use WhatsApp or email.';
       status.setAttribute('tabindex','-1');status.focus({preventScroll:true});status.scrollIntoView({block:'nearest',behavior:'instant'});
     }finally{sending=false;form.removeAttribute('aria-busy');field('quote-steps').inert=false;for(const button of form.querySelectorAll('button'))button.disabled=false;}
+  });
+  const whatsappSendBtn=field('quote-whatsapp-send');
+  if(whatsappSendBtn)whatsappSendBtn.addEventListener('click',()=>{
+    for(let i=0;i<3;i++)if(!validate(i,false)){show(i,{animate:false});validate(i);return;}
+    syncWebsite();
+    const waText=encodeURIComponent(`Hi, I'd like to enquire about a website.\n\nName: ${field('quote-name').value.trim()}\nEmail: ${field('quote-email').value.trim()}${field('quote-business').value.trim()?`\nBusiness: ${field('quote-business').value.trim()}`:''}\nNeed: ${selectedNeed()}${field('quote-details').value.trim()?`\n\n${field('quote-details').value.trim()}`:''}\nTiming: ${field('quote-timeline').value||'Flexible / not sure'}${field('quote-whatsapp').value.trim()?`\nWhatsApp: ${field('quote-whatsapp').value.trim()}`:''}`);
+    window.open(`https://wa.me/260975996792?text=${waText}`,'_blank');
   });
   field('quote-restart').addEventListener('click',()=>{
     sent=false;success.hidden=true;field('quote-steps').hidden=false;field('quote-controls').hidden=false;field('quote-privacy').hidden=false;form.querySelector('.enquiry-progress').hidden=false;
