@@ -179,17 +179,14 @@
   if (!scene) return;
   const stage = scene.querySelector('.curve-story__stage');
   const words = [...scene.querySelectorAll('.curve-story__word')];
-  const svg = scene.querySelector('.curve-story__line');
-  const track = scene.querySelector('.curve-story__track');
-  const draw = scene.querySelector('.curve-story__draw');
-  if (!stage || words.length < 2 || !svg || !track || !draw) return;
+  if (!stage || words.length < 2) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(1, n));
   const smoother = n => { const t = clamp(n); return t * t * t * (t * (t * 6 - 15) + 10); };
   const TURN = 0.37;              // the slow crawl at the panel centre, then a quicker exit
   const NECK = 0.035;             // small blend at the crawl, so the word never stops dead
   let pinned = false, start = 0, distance = 1, frame = 0, geo = null;
-  let wordEnd = 0.64, wordWindow = 0.4, wordStart = [0, 0.12, 0.24], drawEnd = 0.62, slideStart = 0.67;
+  let wordEnd = 0.64, wordWindow = 0.4, wordStart = [0, 0.12, 0.24], slideStart = 0.67;
 
   function geometry() {
     const W = stage.clientWidth, H = stage.clientHeight;
@@ -208,11 +205,7 @@
     const La = Math.PI * R / 2;
     const L2 = xExit - xEnd;
     const total = L1 + La + L2;
-    geo = { R, x0, cy, y0, xExit, yExit, L1, La, total, bend: (L1 + La / 2) / total, keepEnd: yExit / H };
-    const d = `M ${x0} ${y0} L ${x0} ${cy} A ${R} ${R} 0 0 0 ${xExit} ${yExit} L ${xEnd} ${yExit}`;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    track.setAttribute('d', d);
-    draw.setAttribute('d', d);
+    geo = { R, x0, cy, y0, xExit, yExit, L1, La, total, bend: (L1 + La / 2) / total };
   }
   function pointAt(u) {
     const target = clamp(u) * geo.total;
@@ -241,14 +234,7 @@
       word.style.visibility = 'visible';
       word.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) translate(-50%,-50%)`;
     });
-    draw.style.strokeDashoffset = String(1 - smoother(clamp(progress / drawEnd)));
-    // As the carousel screen slides in from below, the line and its faint track wipe away from the bottom up.
-    const wt = clamp((progress - slideStart) / Math.max(0.001, 1 - slideStart));
-    const keep = 1 + (geo.keepEnd - 1) * smoother(wt);
-    svg.style.setProperty('--curve-keep', keep.toFixed(4));
-    // The curve screen moves up at the same speed as the page, so it stays joined to the carousel screen.
-    const slide = clamp((progress - slideStart) / Math.max(0.001, 1 - slideStart));
-    stage.style.transform = slide > 0 ? `translate3d(0,${(-slide * innerHeight).toFixed(1)}px,0)` : '';
+    stage.style.removeProperty('transform');
     scene.dataset.progress = progress.toFixed(3);
   }
   function schedule() { if (pinned && !frame) frame = requestAnimationFrame(paint); }
@@ -260,8 +246,6 @@
       cancelAnimationFrame(frame); frame = 0; geo = null;
       delete scene.dataset.progress;
       words.forEach(word => { word.style.removeProperty('visibility'); word.style.removeProperty('transform'); });
-      draw.style.removeProperty('stroke-dashoffset');
-      svg.style.removeProperty('--curve-keep');
       stage.style.removeProperty('transform');
       return;
     }
@@ -275,7 +259,6 @@
     wordEnd = Math.min(0.66, Math.max(0.35, slideStart - 0.02));
     wordWindow = 0.62 * wordEnd;
     wordStart = [0, 0.19 * wordEnd, 0.38 * wordEnd];
-    drawEnd = Math.min(0.64, slideStart);
     paint();
   }
   addEventListener('scroll', schedule, {passive:true});

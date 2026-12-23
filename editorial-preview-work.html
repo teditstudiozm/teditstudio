@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Work preview — TeditStudio</title>
+  <meta name="description" content="Design preview: seven independent web design concepts by TeditStudio.">
+  <meta name="theme-color" content="#FFFFE3">
+  <script>
+  (function(){
+    var d=document.documentElement;
+    d.classList.add('js');
+    var t='light';
+    try{
+      var s=localStorage.getItem('teditstudio-theme');
+      if(s==='dark'||s==='light') t=s;
+      else if(matchMedia('(prefers-color-scheme: dark)').matches) t='dark';
+    }catch(e){}
+    d.dataset.theme=t;
+    try{
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('teditstudio-opener')){
+        d.classList.add('ed-opening');
+        sessionStorage.setItem('teditstudio-opener','1');
+      }
+    }catch(e){}
+    try{
+      if(sessionStorage.getItem('teditstudio-trans')==='1') d.classList.add('ed-trans-in');
+    }catch(e){}
+  })();
+  </script>
+  <link rel="icon" href="assets/studio-favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="smooth-scroll.css">
+  <link rel="stylesheet" href="studio-editorial.css?v=22">
+  
+</head>
+<body class="ed">
+  <div class="ed-trans" aria-hidden="true"><img src="assets/tedits-studio-on-slate.svg" alt="" width="132" height="25"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ed-progress" aria-hidden="true"><i></i></div>
+
+  <div class="ed-opener" aria-hidden="true">
+    <div class="ed-opener__inner">
+      <img src="assets/tedits-studio-on-slate.svg" alt="" width="150" height="28">
+      <span class="ed-opener__bar"><i></i></span>
+    </div>
+  </div>
+  <header class="ed-head" data-over="page">
+    <div class="ed-head__inner">
+      <a class="ed-brand" href="editorial-preview.html" aria-label="TeditStudio home">
+        <img class="ed-brand__light" src="assets/tedits-studio-on-slate.svg" alt="TeditStudio" width="136" height="26">
+        <img class="ed-brand__dark" src="assets/tedits-studio-on-ivory.svg" alt="TeditStudio" width="136" height="26">
+        <span>STUDIO</span>
+      </a>
+      <nav class="ed-nav" aria-label="Main navigation">
+        <a href="editorial-preview-work.html" aria-current="page">Work</a>
+        <a href="editorial-preview-services.html">Services</a>
+        <a href="editorial-preview-about.html">About</a>
+      </nav>
+      <div class="ed-head__tools">
+        <button class="ed-theme" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="ed-theme__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="ed-theme__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+        </button>
+        <a class="ed-talk" href="editorial-preview-contact.html">Let’s talk</a>
+        <button class="ed-menu-btn" type="button" aria-expanded="false" aria-controls="ed-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ed-menu" id="ed-menu" hidden>
+    <nav class="ed-menu__nav" aria-label="Menu">
+      <a href="editorial-preview.html" style="--i:0"><span>01</span>Home</a>
+      <a href="editorial-preview-work.html" style="--i:1"><span>02</span>Work</a>
+      <a href="editorial-preview-services.html" style="--i:2"><span>03</span>Services</a>
+      <a href="editorial-preview-about.html" style="--i:3"><span>04</span>About</a>
+      <a href="editorial-preview-contact.html" style="--i:4"><span>05</span>Contact</a>
+    </nav>
+    <div class="ed-menu__foot">
+      <p>Independent design studio · Working worldwide</p>
+      <a class="ed-menu__cta" href="editorial-preview-contact.html">Start a project</a>
+    </div>
+  </div>
+  <main id="main" class="ed-page">
+    <section class="ed-page__hero" aria-labelledby="work-title">
+      <div class="ed-wrap">
+        <div class="ed-label-row ed-reveal">
+          <p class="ed-label">Work — Selected concepts</p>
+          <p class="ed-label ed-label--right">Seven concepts · 2026</p>
+        </div>
+        <h1 id="work-title" class="ed-heading ed-page__title">
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:0"><span>What</span></span> <span class="ed-word" style="--w:1"><span>your</span></span> <span class="ed-word" style="--w:2"><span>website</span></span></span></span>
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:3"><span>could</span></span> <span class="ed-word" style="--w:4"><span>look</span></span> <span class="ed-word" style="--w:5"><span>like.</span></span></span></span>
+        </h1>
+        <p class="ed-lead ed-reveal">Seven independent concepts, each a full website built around one kind of business. Open any row to see it on a laptop and a phone.</p>
+        
+      </div>
+    </section>
+    <section class="ed-sec ed-rule" aria-label="All concepts">
+      <div class="ed-wrap">
+        <ol class="ed-index" data-work-index>
+          <li class="ed-row ed-reveal" style="--i:0">
+            <a class="ed-row__link" href="projects/aura/index.html">
+              <span class="ed-row__num">01</span>
+              <span class="ed-row__name">AURA+</span>
+              <span class="ed-row__cat">Luxury fashion &amp; streetwear</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="assets/aura-preview.webp" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+          <li class="ed-row ed-reveal" style="--i:1">
+            <a class="ed-row__link" href="projects/form-finish/index.html">
+              <span class="ed-row__num">02</span>
+              <span class="ed-row__name">FORM &amp; FINISH</span>
+              <span class="ed-row__cat">Residential painting &amp; finishes</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="assets/form-finish-preview.webp" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+          <li class="ed-row ed-reveal" style="--i:2">
+            <a class="ed-row__link" href="projects/catering/index.html">
+              <span class="ed-row__num">03</span>
+              <span class="ed-row__name">Olive &amp; Ember</span>
+              <span class="ed-row__cat">Catering &amp; events</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="assets/olive-and-ember-preview.webp" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+          <li class="ed-row ed-reveal" style="--i:3">
+            <a class="ed-row__link" href="projects/rivet-beam/index.html">
+              <span class="ed-row__num">04</span>
+              <span class="ed-row__name">Rivet &amp; Beam</span>
+              <span class="ed-row__cat">Steel &amp; fabrication</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="assets/rivet-and-beam-preview.webp" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+          <li class="ed-row ed-reveal" style="--i:4">
+            <a class="ed-row__link" href="projects/tedeats/index.html">
+              <span class="ed-row__num">05</span>
+              <span class="ed-row__name">Tedeats Events</span>
+              <span class="ed-row__cat">Event planning &amp; hosting</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="projects/tedeats/assets/dinner-alt-1.jpg" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+          <li class="ed-row ed-reveal" style="--i:5">
+            <a class="ed-row__link" href="projects/afterhours/index.html">
+              <span class="ed-row__num">06</span>
+              <span class="ed-row__name">AFTERHOURS</span>
+              <span class="ed-row__cat">Music, mood &amp; interaction</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="assets/afterhours-preview.webp" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+          <li class="ed-row ed-reveal" style="--i:6">
+            <a class="ed-row__link" href="projects/little-joy/index.html">
+              <span class="ed-row__num">07</span>
+              <span class="ed-row__name">Little Joy Play Co.</span>
+              <span class="ed-row__cat">Soft play hire</span>
+              <span class="ed-row__year">2026</span>
+              <span class="ed-row__thumb" aria-hidden="true"><img src="assets/little-joy-preview.webp" alt="" loading="lazy"></span>
+             
+            </a>
+          </li>
+        </ol>
+        <div class="ed-work__foot ed-reveal">
+          <p class="ed-work__note">Fictional businesses, real design decisions. Each concept is an independent piece by TeditStudio. More work is added as it is finished.</p>
+          <a class="ed-link" href="editorial-preview-contact.html">Start your own project</a>
+        </div>
+      </div>
+      <div class="ed-preview" aria-hidden="true">
+        <div class="ed-preview__frame">
+          <img src="assets/aura-preview.webp" alt="">
+          <img src="assets/form-finish-preview.webp" alt="">
+          <img src="assets/olive-and-ember-preview.webp" alt="">
+          <img src="assets/rivet-and-beam-preview.webp" alt="">
+          <img src="projects/tedeats/assets/dinner-alt-1.jpg" alt="">
+          <img src="assets/afterhours-preview.webp" alt="">
+          <img src="assets/little-joy-preview.webp" alt="">
+        </div>
+      </div>
+    </section>
+    <section class="ed-cta" aria-labelledby="cta-title">
+      <div class="ed-wrap">
+        <h2 id="cta-title" class="ed-heading ed-cta__title">
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:0"><span>What</span></span> <span class="ed-word" style="--w:1"><span>are</span></span> <span class="ed-word" style="--w:2"><span>you</span></span></span></span>
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:3"><span>building?</span></span></span></span>
+        </h2>
+        <div class="ed-cta__row">
+          <a class="ed-btn" href="editorial-preview-contact.html" data-magnetic><span class="ed-btn__fill" aria-hidden="true"></span><span class="ed-btn__txt">Start a project</span></a>
+          <p class="ed-cta__note">Tell me about the business. We can take it from there. <a class="ed-link" href="https://wa.me/260975996792" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:10px">Or message on WhatsApp</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="ed-foot">
+    <div class="ed-wrap">
+      <div class="ed-foot__top">
+        <div>
+          <a class="ed-foot__logo" href="editorial-preview.html" aria-label="TeditStudio home">
+            <img class="ed-foot__on-ivory" src="assets/tedits-studio-on-ivory.svg" alt="TeditStudio" width="144" height="28">
+            <img class="ed-foot__on-slate" src="assets/tedits-studio-on-slate.svg" alt="" width="144" height="28">
+            <span>STUDIO</span>
+          </a>
+          <p class="ed-foot__tag">Websites, video and content for businesses worldwide.</p>
+        </div>
+        <div class="ed-foot__cols">
+          <div>
+            <p class="ed-foot__h">Services</p>
+            <ul>
+              <li><a href="editorial-preview-web-design.html">Website design</a></li>
+              <li><a href="editorial-preview-web-development.html">Website development</a></li>
+              <li><a href="editorial-preview-website-refresh.html">Website refresh</a></li>
+              <li><a href="editorial-preview-video-editing.html">Video editing &amp; motion</a></li>
+              <li><a href="editorial-preview-social-media.html">Social media content</a></li>
+              <li><a href="editorial-preview-seo.html">SEO setup</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ed-foot__h">Studio</p>
+            <ul>
+              <li><a href="editorial-preview-work.html">Work</a></li>
+              <li><a href="editorial-preview-services.html">All services</a></li>
+              <li><a href="editorial-preview-about.html">About</a></li>
+              <li><a href="editorial-preview-contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ed-foot__h">Contact</p>
+            <ul>
+              <li><a href="editorial-preview-contact.html">Start a project</a></li>
+              <li><a href="mailto:teditstudiozm@gmail.com">Email</a></li>
+              <li><a href="https://wa.me/260975996792" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ed-foot__base">
+        <p>© 2026 TeditStudio</p>
+        <p>Dark mode: use the toggle in the header.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/lenis/lenis-1.3.27.min.js" defer></script>
+  <script src="smooth-scroll.js" defer></script>
+  
+  <script src="studio-editorial.js?v=22" defer></script>
+</body>
+</html>

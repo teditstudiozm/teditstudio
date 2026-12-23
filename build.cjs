@@ -16,6 +16,8 @@ const rootFiles = [
   'studio-carousel.css', 'studio-carousel.js', 'studio-enquiry.css', 'enquiry.js',
   'staggered-grid-reveal.css', 'staggered-grid-reveal.js',
   'smooth-scroll.css', 'smooth-scroll.js', 'section-navigation.js',
+  'studio-editorial.css', 'studio-editorial.js',
+  'editorial-preview.html', 'editorial-preview-about.html', 'editorial-preview-contact.html', 'editorial-preview-seo.html', 'editorial-preview-services.html', 'editorial-preview-social-media.html', 'editorial-preview-video-editing.html', 'editorial-preview-web-design.html', 'editorial-preview-web-development.html', 'editorial-preview-website-refresh.html', 'editorial-preview-work.html',
   'vendor/lenis/lenis-1.3.27.min.js',
   'vendor/h5-device-mockups/dist/device-mockups-lite.css',
   'vendor/h5-device-mockups/LICENSE.txt',

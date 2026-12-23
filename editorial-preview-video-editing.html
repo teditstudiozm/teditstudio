@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Video editing &amp; motion preview — TeditStudio</title>
+  <meta name="description" content="Design preview of the TeditStudio service: Video editing & motion. Short edits that make your work easy to watch.">
+  <meta name="theme-color" content="#FFFFE3">
+  <script>
+  (function(){
+    var d=document.documentElement;
+    d.classList.add('js');
+    var t='light';
+    try{
+      var s=localStorage.getItem('teditstudio-theme');
+      if(s==='dark'||s==='light') t=s;
+      else if(matchMedia('(prefers-color-scheme: dark)').matches) t='dark';
+    }catch(e){}
+    d.dataset.theme=t;
+    try{
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('teditstudio-opener')){
+        d.classList.add('ed-opening');
+        sessionStorage.setItem('teditstudio-opener','1');
+      }
+    }catch(e){}
+    try{
+      if(sessionStorage.getItem('teditstudio-trans')==='1') d.classList.add('ed-trans-in');
+    }catch(e){}
+  })();
+  </script>
+  <link rel="icon" href="assets/studio-favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="smooth-scroll.css">
+  <link rel="stylesheet" href="studio-editorial.css?v=22">
+  
+</head>
+<body class="ed">
+  <div class="ed-trans" aria-hidden="true"><img src="assets/tedits-studio-on-slate.svg" alt="" width="132" height="25"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ed-progress" aria-hidden="true"><i></i></div>
+
+  <div class="ed-opener" aria-hidden="true">
+    <div class="ed-opener__inner">
+      <img src="assets/tedits-studio-on-slate.svg" alt="" width="150" height="28">
+      <span class="ed-opener__bar"><i></i></span>
+    </div>
+  </div>
+  <header class="ed-head" data-over="page">
+    <div class="ed-head__inner">
+      <a class="ed-brand" href="editorial-preview.html" aria-label="TeditStudio home">
+        <img class="ed-brand__light" src="assets/tedits-studio-on-slate.svg" alt="TeditStudio" width="136" height="26">
+        <img class="ed-brand__dark" src="assets/tedits-studio-on-ivory.svg" alt="TeditStudio" width="136" height="26">
+        <span>STUDIO</span>
+      </a>
+      <nav class="ed-nav" aria-label="Main navigation">
+        <a href="editorial-preview-work.html">Work</a>
+        <a href="editorial-preview-services.html" aria-current="page">Services</a>
+        <a href="editorial-preview-about.html">About</a>
+      </nav>
+      <div class="ed-head__tools">
+        <button class="ed-theme" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <svg class="ed-theme__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+          <svg class="ed-theme__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></svg>
+        </button>
+        <a class="ed-talk" href="editorial-preview-contact.html">Let’s talk</a>
+        <button class="ed-menu-btn" type="button" aria-expanded="false" aria-controls="ed-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="ed-menu" id="ed-menu" hidden>
+    <nav class="ed-menu__nav" aria-label="Menu">
+      <a href="editorial-preview.html" style="--i:0"><span>01</span>Home</a>
+      <a href="editorial-preview-work.html" style="--i:1"><span>02</span>Work</a>
+      <a href="editorial-preview-services.html" style="--i:2"><span>03</span>Services</a>
+      <a href="editorial-preview-about.html" style="--i:3"><span>04</span>About</a>
+      <a href="editorial-preview-contact.html" style="--i:4"><span>05</span>Contact</a>
+    </nav>
+    <div class="ed-menu__foot">
+      <p>Independent design studio · Working worldwide</p>
+      <a class="ed-menu__cta" href="editorial-preview-contact.html">Start a project</a>
+    </div>
+  </div>
+  <main id="main" class="ed-page">
+    <section class="ed-page__hero" aria-labelledby="service-title">
+      <div class="ed-wrap">
+        <div class="ed-label-row ed-reveal">
+          <p class="ed-label">Service 04 — Video editing &amp; motion</p>
+          <p class="ed-label ed-label--right">Edits · Reels · Ads · Titles</p>
+        </div>
+        <h1 id="service-title" class="ed-heading ed-page__title">
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:0"><span>Footage</span></span> <span class="ed-word" style="--w:1"><span>that</span></span></span></span>
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:2"><span>makes</span></span> <span class="ed-word" style="--w:3"><span>you</span></span> <span class="ed-word" style="--w:4"><span>watch.</span></span></span></span>
+        </h1>
+        <p class="ed-lead ed-reveal">I cut raw footage into promo videos, reels, ads and title sequences. Clean timing, clear sound, readable captions.</p>
+        <div class="ed-page__actions ed-reveal"><a class="ed-btn ed-btn--ink" href="editorial-preview-contact.html" data-magnetic><span class="ed-btn__fill" aria-hidden="true"></span><span class="ed-btn__txt">Start a project</span></a><a class="ed-link" href="editorial-preview-services.html">All services</a></div>
+      </div>
+    </section>
+    <section class="ed-sec ed-rule" aria-labelledby="who-title">
+      <div class="ed-wrap ed-split">
+        <div class="ed-reveal">
+          <p class="ed-sec__title">Who it is for</p>
+          <h2 id="who-title" class="ed-sub">Short edits that make your work easy to watch.</h2>
+        </div>
+        <div class="ed-copy ed-reveal">
+          <p>Businesses with footage, event clips or a phone full of video that never became a finished piece. Also for brands that want short promo content for social, ads or a launch.</p>
+        </div>
+      </div>
+    </section>
+    <section class="ed-sec ed-rule" aria-labelledby="get-title">
+      <div class="ed-wrap">
+        <h2 id="get-title" class="ed-sec__title ed-reveal">What you get</h2>
+        <ol class="ed-list">
+          <li class="ed-reveal" style="--i:0"><span>01</span><span>Promo edits and short films about your business.</span></li>
+          <li class="ed-reveal" style="--i:1"><span>02</span><span>Reels and ads cut for vertical screens.</span></li>
+          <li class="ed-reveal" style="--i:2"><span>03</span><span>Title sequences and simple motion graphics.</span></li>
+          <li class="ed-reveal" style="--i:3"><span>04</span><span>On-screen captions, cut in time with the speech.</span></li>
+          <li class="ed-reveal" style="--i:4"><span>05</span><span>Finished files in the sizes each platform needs.</span></li>
+        </ol>
+      </div>
+    </section>
+    <section class="ed-sec ed-rule" aria-labelledby="demo-title">
+      <div class="ed-wrap">
+        <h2 id="demo-title" class="ed-sec__title ed-reveal">What I can make</h2>
+        <div class="ed-demos ed-reveal" data-demos>
+          <button class="ed-demo" type="button" aria-label="Play demo 1" data-demo>
+            <video class="ed-demo__video" muted loop playsinline preload="metadata" src="assets/website-story/answers.mp4"></video>
+            <span class="ed-demo__blur" aria-hidden="true"></span>
+            <img class="ed-demo__logo" src="assets/tedits-studio-on-slate.svg" alt="" aria-hidden="true">
+          </button>
+          <button class="ed-demo" type="button" aria-label="Play demo 2" data-demo>
+            <video class="ed-demo__video" muted loop playsinline preload="metadata" src="assets/website-story/build-trust.mp4"></video>
+            <span class="ed-demo__blur" aria-hidden="true"></span>
+            <img class="ed-demo__logo" src="assets/tedits-studio-on-slate.svg" alt="" aria-hidden="true">
+          </button>
+          <button class="ed-demo" type="button" aria-label="Play demo 3" data-demo>
+            <video class="ed-demo__video" muted loop playsinline preload="metadata" src="assets/website-story/get-found.mp4"></video>
+            <span class="ed-demo__blur" aria-hidden="true"></span>
+            <img class="ed-demo__logo" src="assets/tedits-studio-on-slate.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="ed-sec ed-rule" aria-labelledby="start-title">
+      <div class="ed-wrap ed-split">
+        <div class="ed-reveal">
+          <p class="ed-sec__title">How it starts</p>
+          <h2 id="start-title" class="ed-sub">SEND THE FOOTAGE.</h2>
+        </div>
+        <div class="ed-copy ed-reveal">
+          <p>Tell me what the video is for and where it will be shown. Share a link to the footage, and a photo or link to your logo and colours if the edit should carry your brand.</p>
+          <a class="ed-link" href="editorial-preview-contact.html">Start a project</a>
+        </div>
+      </div>
+    </section>
+    <section class="ed-sec ed-rule" aria-labelledby="other-title">
+      <div class="ed-wrap">
+        <div class="ed-label-row" style="margin-bottom:0">
+          <h2 id="other-title" class="ed-label">Services</h2>
+          <a class="ed-label ed-label--right" href="editorial-preview-services.html">Overview</a>
+        </div>
+        <ol class="ed-srv">
+          <li><a class="ed-srv__link" href="editorial-preview-web-design.html"><span class="ed-srv__num">01</span><span class="ed-srv__name">Website design</span><span class="ed-srv__note">Pages, words and look that fit your business.</span></a></li>
+          <li><a class="ed-srv__link" href="editorial-preview-web-development.html"><span class="ed-srv__num">02</span><span class="ed-srv__name">Website development</span><span class="ed-srv__note">The design turned into a fast, working site.</span></a></li>
+          <li><a class="ed-srv__link" href="editorial-preview-website-refresh.html"><span class="ed-srv__num">03</span><span class="ed-srv__name">Website refresh</span><span class="ed-srv__note">A dated site made current and easier to use.</span></a></li>
+          <li class="ed-srv__here"><div class="ed-srv__link"><span class="ed-srv__num">04</span><span class="ed-srv__name">Video editing & motion<em class="ed-srv__mark">This page</em></span><span class="ed-srv__note">Promo edits, reels, ads and title sequences.</span></div></li>
+          <li><a class="ed-srv__link" href="editorial-preview-social-media.html"><span class="ed-srv__num">05</span><span class="ed-srv__name">Social media content</span><span class="ed-srv__note">Post packs cut from one video or one shoot.</span></a></li>
+          <li><a class="ed-srv__link" href="editorial-preview-seo.html"><span class="ed-srv__num">06</span><span class="ed-srv__name">SEO setup</span><span class="ed-srv__note">The basics that help people find you on Google.</span></a></li>
+        </ol>
+      </div>
+    </section>
+    <section class="ed-cta" aria-labelledby="cta-title">
+      <div class="ed-wrap">
+        <h2 id="cta-title" class="ed-heading ed-cta__title">
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:0"><span>Start</span></span> <span class="ed-word" style="--w:1"><span>with</span></span> <span class="ed-word" style="--w:2"><span>a</span></span></span></span>
+          <span class="ed-line"><span class="ed-line__in"><span class="ed-word" style="--w:3"><span>message.</span></span></span></span>
+        </h2>
+        <div class="ed-cta__row">
+          <a class="ed-btn" href="editorial-preview-contact.html" data-magnetic><span class="ed-btn__fill" aria-hidden="true"></span><span class="ed-btn__txt">Start a project</span></a>
+          <p class="ed-cta__note">Tell me what you need and where you are. I’ll reply with a next step. <a class="ed-link" href="https://wa.me/260975996792" target="_blank" rel="noopener noreferrer" style="display:inline-flex;margin-top:10px">Or message on WhatsApp</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="ed-foot">
+    <div class="ed-wrap">
+      <div class="ed-foot__top">
+        <div>
+          <a class="ed-foot__logo" href="editorial-preview.html" aria-label="TeditStudio home">
+            <img class="ed-foot__on-ivory" src="assets/tedits-studio-on-ivory.svg" alt="TeditStudio" width="144" height="28">
+            <img class="ed-foot__on-slate" src="assets/tedits-studio-on-slate.svg" alt="" width="144" height="28">
+            <span>STUDIO</span>
+          </a>
+          <p class="ed-foot__tag">Websites, video and content for businesses worldwide.</p>
+        </div>
+        <div class="ed-foot__cols">
+          <div>
+            <p class="ed-foot__h">Services</p>
+            <ul>
+              <li><a href="editorial-preview-web-design.html">Website design</a></li>
+              <li><a href="editorial-preview-web-development.html">Website development</a></li>
+              <li><a href="editorial-preview-website-refresh.html">Website refresh</a></li>
+              <li><a href="editorial-preview-video-editing.html">Video editing &amp; motion</a></li>
+              <li><a href="editorial-preview-social-media.html">Social media content</a></li>
+              <li><a href="editorial-preview-seo.html">SEO setup</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ed-foot__h">Studio</p>
+            <ul>
+              <li><a href="editorial-preview-work.html">Work</a></li>
+              <li><a href="editorial-preview-services.html">All services</a></li>
+              <li><a href="editorial-preview-about.html">About</a></li>
+              <li><a href="editorial-preview-contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="ed-foot__h">Contact</p>
+            <ul>
+              <li><a href="editorial-preview-contact.html">Start a project</a></li>
+              <li><a href="mailto:teditstudiozm@gmail.com">Email</a></li>
+              <li><a href="https://wa.me/260975996792" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ed-foot__base">
+        <p>© 2026 TeditStudio</p>
+        <p>Dark mode: use the toggle in the header.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="vendor/lenis/lenis-1.3.27.min.js" defer></script>
+  <script src="smooth-scroll.js" defer></script>
+  
+  <script src="studio-editorial.js?v=22" defer></script>
+</body>
+</html>
