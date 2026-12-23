@@ -290,7 +290,7 @@
      then the curtain slides away. Internal preview links only; off for reduced motion. */
   const trans = document.querySelector('.ed-trans');
   if (trans) {
-    const previewLink = /\/editorial-preview[\w-]*\.html$/;
+    const pageLink = /^\/(?:index|about|services|work|contact|seo|social-media|video-editing|web-design|web-development|website-refresh)(?:\.html)?$/;
     const clear = () => trans.classList.remove('is-cover', 'is-reveal');
     if (root.classList.contains('ed-trans-in')) {
       try { sessionStorage.removeItem('teditstudio-trans'); } catch (_) {}
@@ -317,7 +317,7 @@
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
       if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
       const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || url.pathname === location.pathname || !previewLink.test(url.pathname)) return;
+      if (url.origin !== location.origin || url.pathname === location.pathname || !pageLink.test(url.pathname)) return;
       event.preventDefault();
       if (menuOpen) setMenu(false);
       try { sessionStorage.setItem('teditstudio-trans', '1'); } catch (_) {}

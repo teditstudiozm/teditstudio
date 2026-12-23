@@ -412,9 +412,9 @@ html[data-theme="dark"] .ed-foot__logo .ed-foot__on-ivory{display:none}
   .js .ed-reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s var(--ease)}
   .js .ed-reveal.is-in{opacity:1;transform:none}
   .js .ed-row.ed-reveal{transition-delay:calc(min(var(--i,0),4) * 75ms)}
-  .js .ed-clip .ed-way__art{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease)}
+  .js .ed-clip .ed-way__art{clip-path:inset(0 0 100% 0);transition:clip-path 1.35s cubic-bezier(.22,.61,.36,1)}
   .js .ed-clip.is-in .ed-way__art{clip-path:inset(0 0 0 0)}
-  .js .ed-clip .ed-way__art video{transform:scale(1.14);transition:transform 1.5s var(--ease)}
+  .js .ed-clip .ed-way__art video{transform:scale(1.08);transition:transform 1.8s cubic-bezier(.22,.61,.36,1)}
   .js .ed-clip.is-in .ed-way__art video{transform:none}
   .js .ed-clip:nth-child(2) .ed-way__art{transition-delay:.1s}
   .js .ed-clip:nth-child(3) .ed-way__art{transition-delay:.2s}
@@ -485,7 +485,7 @@ html[data-theme="dark"] .ed-foot__logo .ed-foot__on-ivory{display:none}
   .ed-intro__title{font-size:min(clamp(32px,8.1vw,54px),var(--rotation-fit,999px))}
   .ed-curve{padding:44px 0}
   .ed-ways{padding:44px 0}
-  .ed-ways__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+  .ed-ways__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior-x:contain;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
   .ed-ways__track::-webkit-scrollbar{display:none}
   .ed-way{flex:0 0 82%;scroll-snap-align:start}
   .ed-way__title{font-size:20px}
