@@ -8,6 +8,7 @@ if (!/^https:\/\/[^/]+\/(?:[^/]+\/)*$/.test(siteUrl)) throw new Error('SITE_URL 
 
 const rootFiles = [
   'index.html', 'work.html', 'enquire.html', 'why-teditstudio.html',
+  'about.html', 'services.html', 'contact.html', 'seo.html', 'social-media.html', 'video-editing.html', 'web-design.html', 'web-development.html', 'website-refresh.html',
   'studio.css', 'studio-motion.css', 'studio-theme.css', 'studio-theme.js', 'studio-hero.css',
   'studio-rounded.css', 'studio-home.css', 'studio-home.js', 'studio-services.css',
   'studio-contact.css', 'studio-contact.js', 'studio-send-button.css',
@@ -17,7 +18,6 @@ const rootFiles = [
   'staggered-grid-reveal.css', 'staggered-grid-reveal.js',
   'smooth-scroll.css', 'smooth-scroll.js', 'section-navigation.js',
   'studio-editorial.css', 'studio-editorial.js',
-  'editorial-preview.html', 'editorial-preview-about.html', 'editorial-preview-contact.html', 'editorial-preview-seo.html', 'editorial-preview-services.html', 'editorial-preview-social-media.html', 'editorial-preview-video-editing.html', 'editorial-preview-web-design.html', 'editorial-preview-web-development.html', 'editorial-preview-website-refresh.html', 'editorial-preview-work.html',
   'vendor/lenis/lenis-1.3.27.min.js',
   'vendor/h5-device-mockups/dist/device-mockups-lite.css',
   'vendor/h5-device-mockups/LICENSE.txt',
