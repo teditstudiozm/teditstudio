@@ -72,10 +72,12 @@
     try{
       const data=new FormData(form);
       for(const name of ['name','email','business','message','existing_website','whatsapp'])if(data.has(name))data.set(name,String(data.get(name)).trim());
+      const waText=encodeURIComponent(`Hi, I'd like to enquire about a website.\n\nName: ${field('quote-name').value.trim()}\nEmail: ${field('quote-email').value.trim()}${field('quote-business').value.trim()?`\nBusiness: ${field('quote-business').value.trim()}`:''}\nNeed: ${selectedNeed()}${field('quote-details').value.trim()?`\n\n${field('quote-details').value.trim()}`:''}\nTiming: ${field('quote-timeline').value||'Flexible / not sure'}${field('quote-whatsapp').value.trim()?`\nWhatsApp: ${field('quote-whatsapp').value.trim()}`:''}`);
+      window.open(`https://wa.me/260975996792?text=${waText}`,'_blank');
       const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'}});
       if(!response.ok)throw new Error('Submission failed');
       sent=true;form.reset();syncWebsite();field('quote-steps').hidden=true;field('quote-controls').hidden=true;field('quote-privacy').hidden=true;
-      form.querySelector('.enquiry-progress').hidden=true;count.hidden=true;success.hidden=false;status.dataset.state='success';status.textContent='Your enquiry has been sent.';
+      form.querySelector('.enquiry-progress').hidden=true;count.hidden=true;success.hidden=false;status.dataset.state='success';status.textContent='Your enquiry has been sent. A WhatsApp message has also been opened.';
       document.title='Enquiry sent — Tedits Studio';locate();field('quote-success-title').focus({preventScroll:true});
     }catch(_){
       status.dataset.state='error';status.textContent='Your enquiry could not be sent. Your answers are still here. Please try again, or use WhatsApp or email.';
