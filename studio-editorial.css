@@ -485,7 +485,7 @@ html[data-theme="dark"] .ed-foot__logo .ed-foot__on-ivory{display:none}
   .ed-intro__title{font-size:min(clamp(32px,8.1vw,54px),var(--rotation-fit,999px))}
   .ed-curve{padding:44px 0}
   .ed-ways{padding:44px 0}
-  .ed-ways__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+  .ed-ways__track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
   .ed-ways__track::-webkit-scrollbar{display:none}
   .ed-way{flex:0 0 82%;scroll-snap-align:start}
   .ed-way__title{font-size:20px}
