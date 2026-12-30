@@ -346,7 +346,7 @@
     revealTargets.forEach((el) => el.classList.add('is-in'));
   }
 
-  /* Demo slots: tap to play one at a time; blur and logo clear while playing. */
+  /* Demo slots: tap to play one at a time with sound; blur and play button clear while playing. */
   const demos = [...document.querySelectorAll('[data-demo]')];
   if (demos.length) {
     const stopAll = (except) => {
@@ -355,6 +355,7 @@
         const v = d.querySelector('video');
         if (v && !v.paused) v.pause();
         d.classList.remove('is-playing');
+        d.setAttribute('aria-pressed', 'false');
       });
     };
     demos.forEach((d) => {
@@ -364,14 +365,18 @@
         if (d.classList.contains('is-playing')) {
           v.pause();
           d.classList.remove('is-playing');
+          d.setAttribute('aria-pressed', 'false');
         } else {
           stopAll(d);
+          v.muted = false;
+          v.volume = 1;
           v.play().catch(() => {});
           d.classList.add('is-playing');
+          d.setAttribute('aria-pressed', 'true');
         }
       });
-      v.addEventListener('pause', () => { if (!v.ended) d.classList.remove('is-playing'); });
-      v.addEventListener('ended', () => { v.currentTime = 0; d.classList.remove('is-playing'); });
+      v.addEventListener('pause', () => { if (!v.ended) { d.classList.remove('is-playing'); d.setAttribute('aria-pressed', 'false'); } });
+      v.addEventListener('ended', () => { v.currentTime = 0; d.classList.remove('is-playing'); d.setAttribute('aria-pressed', 'false'); });
     });
   }
 
@@ -452,9 +457,9 @@
 
   let cReduce = reduced.matches;
   let cFine = fineCursor.matches;
-  let cRaf = 0, cInside = false;
+  let cRaf = 0, cInside = false, cPainted = false;
   let cPx=0,cPy=0,cDx=0,cDy=0,cRx=0,cRy=0,cRw=36,cRh=36;
-  let cCur=null, cMode='none', cPressed=false;
+  let cCur=null, cMode='none', cPressed=false, cDotS=1;
   const CRING=36, CSMOOTH=0.16;
 
   function cSetMode(t) {
@@ -463,38 +468,67 @@
     document.documentElement.setAttribute('data-cursor-mode', cMode);
     if (cLab) cLab.textContent = (cMode === 'label' && t) ? (t.getAttribute('data-label') || '') : '';
   }
+  /* The dot and ring are painted from one transform string, so a state change
+     (press, hover label, magnet) can never move the dot to the top-left corner.
+     The dot scale is part of that transform, not a separate CSS property. */
+  function cPaintDot() {
+    if (!cDot) return;
+    cDot.style.transform = 'translate3d(' + cDx.toFixed(1) + 'px,' + cDy.toFixed(1) + 'px,0) scale(' + cDotS.toFixed(3) + ')';
+  }
+  function cPaintRing() {
+    cRing.style.width = cRw.toFixed(1)+'px'; cRing.style.height = cRh.toFixed(1)+'px';
+    cRing.style.transform = 'translate3d(' + (cRx - cRw/2).toFixed(1) + 'px,' + (cRy - cRh/2).toFixed(1) + 'px,0)';
+  }
+  function cShow() {
+    if (!cPainted) return;
+    document.documentElement.classList.add('ed-cursor-visible');
+  }
   function cFrame() {
     cRaf = requestAnimationFrame(cFrame);
     let tw = CRING, th = CRING, tx = cPx, ty = cPy;
     if (cMode === 'grow') { tw = th = CRING * 1.9; }
     else if (cMode === 'label') { tw = th = Math.max(CRING * 2.5, 72); }
-    else if (cMode === 'magnet' && cCur) {
+    else if (cMode === 'magnet' && cCur && cCur.isConnected) {
       const br = cCur.getBoundingClientRect();
       const cx = br.left + br.width/2, cy = br.top + br.height/2;
       tw = br.width + 16; th = br.height + 16;
       tx = cx + (cPx - cx) * 0.25; ty = cy + (cPy - cy) * 0.25;
     }
     if (cPressed) { tw *= 0.82; th *= 0.82; }
+    const dotTarget = (cMode === 'label' || cMode === 'magnet') ? 0 : (cPressed ? 0.6 : 1);
     const f = cReduce ? 1 : CSMOOTH;
     cRx += (tx - cRx) * f; cRy += (ty - cRy) * f;
     cRw += (tw - cRw) * (cReduce ? 1 : 0.2); cRh += (th - cRh) * (cReduce ? 1 : 0.2);
     cDx += (cPx - cDx) * (cReduce ? 1 : 0.6); cDy += (cPy - cDy) * (cReduce ? 1 : 0.6);
-    cRing.style.width = cRw.toFixed(1)+'px'; cRing.style.height = cRh.toFixed(1)+'px';
-    cRing.style.transform = 'translate3d(' + (cRx - cRw/2).toFixed(1) + 'px,' + (cRy - cRh/2).toFixed(1) + 'px,0)';
-    cDot.style.transform = 'translate3d(' + cDx.toFixed(1) + 'px,' + cDy.toFixed(1) + 'px,0)';
+    cDotS += (dotTarget - cDotS) * (cReduce ? 1 : 0.3);
+    cPaintRing(); cPaintDot();
+    if (!cPainted) { cPainted = true; cShow(); }
   }
   function cRun() { if (!cRaf && cInside) cRaf = requestAnimationFrame(cFrame); }
   function cHalt() { cancelAnimationFrame(cRaf); cRaf = 0; }
   function cMove(e) {
     if (e.pointerType === 'touch') return;
     cPx = e.clientX; cPy = e.clientY;
-    if (!cInside) { cInside = true; cDx=cRx=cPx; cDy=cRy=cPy; document.documentElement.classList.add('ed-cursor-visible'); cRun(); }
+    if (!cInside) {
+      cInside = true; cDx=cRx=cPx; cDy=cRy=cPy; cPainted = false;
+      cPaintDot(); cPaintRing();
+    }
     const t = e.target && e.target.closest ? e.target.closest('[data-cfs]') : null;
-    if (t !== cCur) cSetMode(t);
+    if (t !== cCur || cPainted === false) cSetMode(t);
+    cRun();
   }
-  function cLeave() { cInside = false; document.documentElement.classList.remove('ed-cursor-visible'); cPressed = false; document.documentElement.classList.remove('ed-cursor-down'); cSetMode(null); cHalt(); }
-  function cDown() { cPressed = true; document.documentElement.classList.add('ed-cursor-down'); }
-  function cUp() { cPressed = false; document.documentElement.classList.remove('ed-cursor-down'); }
+  function cLeave() { cInside = false; cPainted = false; document.documentElement.classList.remove('ed-cursor-visible'); cPressed = false; document.documentElement.classList.remove('ed-cursor-down'); cSetMode(null); cHalt(); }
+  function cDown(e) {
+    if (e && e.pointerType === 'touch') return;
+    cPressed = true;
+    document.documentElement.classList.add('ed-cursor-down');
+    if (cInside) { cPaintDot(); cRun(); }
+  }
+  function cUp() {
+    cPressed = false;
+    document.documentElement.classList.remove('ed-cursor-down');
+    if (cInside) { cPaintDot(); cRun(); }
+  }
 
   function syncCursorOn() {
     if (fineCursor.matches && !reduced.matches) document.documentElement.classList.add('ed-cursor-on');

@@ -51,7 +51,7 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scrollbar-gutter:stable}
 html.ed-trans-in,html.ed-trans-in body{background:var(--hero-bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .35s ease,color .35s ease}
 h1,h2,h3,p,blockquote,figure,ol,ul{margin:0}
@@ -110,11 +110,13 @@ html[data-theme="dark"] .ed-theme .ed-theme__sun{display:block}
 .ed-talk:hover,.ed-talk:focus-visible{color:var(--hero-accent);border-color:currentColor}
 .ed-head[data-over="page"] .ed-talk:hover,.ed-head[data-over="page"] .ed-talk:focus-visible{color:var(--accent)}
 
-/* Mobile menu button and panel */
-.ed-menu-btn{display:none;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 34%,transparent);background:transparent;cursor:pointer;font:600 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;transition:background-color .3s ease,border-color .3s ease}
+/* Mobile menu button and panel. The hidden "Close" keeps one width for both labels, so the header never shifts. */
+.ed-menu-btn{display:none;place-items:center;height:38px;padding:0 calc(16px - .08em) 0 calc(16px + .08em);/* .08em is half a tracking step: it cancels the space after the last letter, so the letters look centred */border-radius:999px;border:1px solid color-mix(in srgb,currentColor 34%,transparent);background:transparent;cursor:pointer;font:600 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;transition:background-color .3s ease,border-color .3s ease}
+.ed-menu-btn::after{content:"Close";grid-area:1/1;visibility:hidden;height:0;pointer-events:none}
 .ed-menu-btn:hover,.ed-menu-btn[aria-expanded="true"]{border-color:currentColor;background:color-mix(in srgb,currentColor 12%,transparent)}
 .ed-menu{display:none}
 html.ed-menu-open body{overflow:hidden}
+html.ed-menu-open{background-color:var(--hero-bg)}
 html.ed-menu-open .ed-head{background:var(--hero-bg);color:var(--hero-ink);border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.ed-menu-open .ed-head .ed-brand__dark{display:none}
 html.ed-menu-open .ed-head .ed-brand__light{display:block}
@@ -302,14 +304,18 @@ html[data-theme="dark"] .ed-foot__logo .ed-foot__on-ivory{display:none}
 .ed-bundle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:start;padding:clamp(24px,3vw,48px);border:1px solid var(--line);background:var(--bg-2);border-radius:2px}
 .ed-bundle h3{margin:10px 0 0;font:400 clamp(26px,3vw,46px)/1 var(--display);letter-spacing:.012em;text-transform:uppercase;color:var(--ink)}
 
-/* Demo slots for the video editing page: still frame, blurred, logo on top. Tap to play. */
+/* Demo slots for the video editing page: still frame, blurred, play button on top. Tap to play. */
 .ed-demos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(24px,3vw,40px)}
 .ed-demo{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:3px;background:#1c1d1c;border:0;padding:0;cursor:pointer;will-change:transform}
 .ed-demo__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* A vertical ad keeps its full frame inside the wider slot. */
+.ed-demo--portrait .ed-demo__video{object-fit:contain;background:#0b0c0b}
 .ed-demo__blur{position:absolute;inset:0;background:rgba(11,12,11,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .4s ease}
 .ed-demo.is-playing .ed-demo__blur{opacity:0;pointer-events:none}
-.ed-demo__logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40%;max-width:160px;height:auto;opacity:.9;transition:opacity .4s ease}
-.ed-demo.is-playing .ed-demo__logo{opacity:0;pointer-events:none}
+.ed-demo__play{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:clamp(54px,6.5vw,74px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(243,241,228,.95);color:#0b0c0b;box-shadow:0 10px 28px rgba(0,0,0,.38);transition:opacity .4s ease,transform .5s var(--ease),background-color .3s ease}
+.ed-demo__play svg{display:block;width:40%;height:40%}
+.ed-demo:hover .ed-demo__play,.ed-demo:focus-visible .ed-demo__play{transform:translate(-50%,-50%) scale(1.09);background:#fff}
+.ed-demo.is-playing .ed-demo__play{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.86)}
 .ed-demo:focus-visible{outline:2px solid var(--accent-bright);outline-offset:4px}
 @media (max-width:760px){.ed-demos{grid-template-columns:1fr}}
 /* Dark CTA band, the same in both themes. */
@@ -443,12 +449,17 @@ html[data-theme="dark"] .ed-foot__logo .ed-foot__on-ivory{display:none}
   .ed-steps li{padding:20px 0;border-bottom:1px solid var(--line)}
   .ed-steps li:last-child{border-bottom:0;padding-bottom:0}
 }
+@media (max-width:360px){
+  /* Very narrow phones: drop the "STUDIO" word and tighten the gaps so the Menu button stays on screen. */
+  .ed-head__inner{gap:10px}
+  .ed-brand>span{display:none}
+}
 @media (max-width:760px){
   .ed-head__inner{height:68px}
   .ed-nav{display:none}
   .ed-head__tools{margin-left:auto;gap:10px}
   .ed-talk{display:none}
-  .ed-menu-btn{display:inline-flex}
+  .ed-menu-btn{display:inline-grid}
   .ed-theme{width:38px;height:38px}
 
   .ed-menu:not([hidden]){display:flex;position:fixed;inset:0;z-index:55;flex-direction:column;justify-content:space-between;padding:94px var(--pad) 26px;background:var(--hero-bg);color:var(--hero-ink);overflow-y:auto;overscroll-behavior:contain;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1)}
@@ -579,15 +590,15 @@ html[data-theme="dark"] .ed-foot__logo .ed-foot__on-ivory{display:none}
 @media (hover: none), (pointer: coarse) { .ed-cursor-on, .ed-cursor-on body { cursor: auto; } }
 .ed-cursor-ring, .ed-cursor-dot { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; will-change: transform; }
 .ed-cursor-ring { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1.5px solid var(--cursor-color, #a9bacb); border-radius: 50%; transition: opacity 180ms linear, background-color 240ms, border-radius 240ms; }
-.ed-cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--cursor-color, #a9bacb); transition: opacity 180ms linear, scale 200ms; }
+/* The dot scale is written by the script as part of its transform, so no CSS
+   `scale` rule can move it away from the pointer. */
+.ed-cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--cursor-color, #a9bacb); transition: opacity 180ms linear; }
 .ed-cursor-lab { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--cursor-bg, #0b0c0b); opacity: 0; transform: scale(0.6); transition: opacity 200ms, transform 300ms cubic-bezier(.2,.8,.2,1); }
 .ed-cursor-on.ed-cursor-visible .ed-cursor-ring, .ed-cursor-on.ed-cursor-visible .ed-cursor-dot { opacity: 1; }
 .ed-cursor-on[data-cursor-mode="grow"] .ed-cursor-ring { background: color-mix(in srgb, var(--cursor-color, #a9bacb) 22%, transparent); }
 .ed-cursor-on[data-cursor-mode="label"] .ed-cursor-ring { background: var(--cursor-color, #a9bacb); }
 .ed-cursor-on[data-cursor-mode="label"] .ed-cursor-lab { opacity: 1; transform: scale(1); }
-.ed-cursor-on[data-cursor-mode="label"] .ed-cursor-dot, .ed-cursor-on[data-cursor-mode="magnet"] .ed-cursor-dot { scale: 0; }
 .ed-cursor-on[data-cursor-mode="magnet"] .ed-cursor-ring { border-radius: var(--cursor-r, 999px); }
-.ed-cursor-on.ed-cursor-down .ed-cursor-dot { scale: 0.6; }
 .ed-cursor-on.ed-cursor-visible[data-cursor-mode="grow"] .ed-cursor-ring { opacity: 0; }
 :root { --cursor-color: #a9bacb; --cursor-bg: #0b0c0b; }
 @media (prefers-reduced-motion: reduce) { .ed-cursor-ring, .ed-cursor-dot, .ed-cursor-lab { transition: none; } }
